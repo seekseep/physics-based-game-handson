@@ -1,0 +1,13 @@
+{
+  "name": "physics-based-game-handson",
+  "version": "1.0.0",
+  "description": "スイカゲーム風ハンズオン（Phaser 3 + Matter.js）",
+  "private": true,
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2"
+  }
+}
