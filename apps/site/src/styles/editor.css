@@ -50,13 +50,13 @@
   grid-template-columns: minmax(140px, 200px) 1fr;
 }
 
-/* 左: ファイル一覧 */
+/* 左: ファイル一覧。行（＝ファイル）を枠にぴったり揃える（インセットのずれを作らない）。 */
 .editor__files {
   display: flex;
   flex-direction: column;
   border-right: 1px solid var(--sl-color-gray-5);
   background-color: var(--sl-color-black);
-  padding: 0.4rem;
+  padding: 0;
   gap: 0;
   overflow-x: auto;
 }
@@ -67,8 +67,8 @@
   background: transparent;
   color: var(--sl-color-gray-2);
   text-align: left;
-  padding: 0.4rem 0.55rem;
-  border-radius: 0.35rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 0;
   font-family: var(--sl-font-mono, monospace);
   font-size: var(--sl-text-xs);
   white-space: nowrap;
@@ -106,6 +106,32 @@
 
 .editor__pane pre {
   border-radius: 0;
+}
+
+/* Expressive Code の空のフレームヘッダ（title 無しの figcaption）を隠す。
+   空の帯が「段」として見えてしまうため。 */
+.editor__pane .expressive-code .frame > figcaption.header {
+  display: none;
+}
+
+/* 行番号。EC は各行を <div class="ec-line"><div class="code">…</div></div> で出力するので、
+   カウンタで行番号を振り、コード先頭にガター風の番号を差し込む。 */
+.editor__pane .expressive-code code {
+  counter-reset: editor-ln;
+}
+
+.editor__pane .ec-line {
+  counter-increment: editor-ln;
+}
+
+.editor__pane .ec-line > .code::before {
+  content: counter(editor-ln);
+  display: inline-block;
+  width: 2.5ch;
+  margin-right: 1.25ch;
+  text-align: right;
+  color: var(--sl-color-gray-4);
+  user-select: none;
 }
 
 /* 画面が狭いときは縦積み（ファイル一覧を上、コードを下）。 */
@@ -154,6 +180,7 @@
 
 .lecture-preview__frame {
   display: block;
+  box-sizing: content-box; /* border 分を寸法に含めず、内部ビューポートを canvas と一致させる */
   width: 400px;
   max-width: 100%;
   height: 600px;
