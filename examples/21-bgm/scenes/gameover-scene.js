@@ -1,4 +1,4 @@
-// ゲームオーバー画面。
+// ゲームオーバー画面
 
 class GameOverScene extends Phaser.Scene {
   constructor() {

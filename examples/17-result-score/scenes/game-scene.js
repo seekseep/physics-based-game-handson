@@ -1,14 +1,13 @@
-// ゲーム本編。落とすたびにスコアが増え、ゲームオーバー時に結果画面へ渡す。
+// ゲーム本編
 
-// 段階(grade)ごとの色（小さい→大きい）
 const COLORS = [
-  "#d7263d", // 段階0
-  "#ff7096", // 段階1
-  "#8e44ad", // 段階2
-  "#e67e22", // 段階3
-  "#2e86de", // 段階4
-  "#27ae60", // 段階5
-  "#f1c40f", // 段階6 以上
+  "#d7263d",
+  "#ff7096",
+  "#8e44ad",
+  "#e67e22",
+  "#2e86de",
+  "#27ae60",
+  "#f1c40f",
 ];
 
 class GameScene extends Phaser.Scene {
@@ -24,7 +23,7 @@ class GameScene extends Phaser.Scene {
       bottom: 540,
       wall: 12
     };
-    const baseRadius = 20; // 最初(段階0)のボールの半径
+    const baseRadius = 20;
 
     this.lineY = 190;
     this.balls = [];
@@ -33,68 +32,57 @@ class GameScene extends Phaser.Scene {
     this.isOver = false;
     this.score = 0;
 
-    // 箱を描く（見た目）
     const g = this.add.graphics();
-    // 左の壁
     g.fillStyle("#e74c3c", 1);
     g.fillRect(box.left - box.wall, box.top, box.wall, box.bottom - box.top);
 
-    // 右の壁
     g.fillStyle("#2ecc71", 1);
     g.fillRect(box.right, box.top, box.wall, box.bottom - box.top);
 
-    // 床
     g.fillStyle("#3498db", 1);
     g.fillRect(box.left - box.wall, box.bottom, box.right - box.left + box.wall * 2, box.wall);
 
-    // ゲームオーバーの線を赤で引く
     g.lineStyle(2, "#c0392b", 0.8);
     g.beginPath();
     g.moveTo(box.left, this.lineY);
     g.lineTo(box.right, this.lineY);
     g.strokePath();
 
-    // 箱を静的な物理ボディにする（見た目の長方形と同じ位置）
     const wallH = box.bottom - box.top;
     const wallCY = (box.top + box.bottom) / 2;
-    // 左の壁
     this.matter.add.rectangle(box.left - box.wall / 2, wallCY, box.wall, wallH, { isStatic: true });
-    // 右の壁
     this.matter.add.rectangle(box.right + box.wall / 2, wallCY, box.wall, wallH, { isStatic: true });
-    // 床
     const floorW = box.right - box.left + box.wall * 2;
     this.matter.add.rectangle((box.left + box.right) / 2, box.bottom + box.wall / 2, floorW, box.wall, { isStatic: true });
 
-    // 画面上部にスコアを表示する
     this.scoreText = this.add.text(16, 16, 'スコア: 0', {
       fontSize: '24px',
       color: '#333333',
       fontStyle: 'bold',
     });
 
-    // タップした X から段階0のボールを落とす
     this.input.on('pointerdown', (pointer) => {
       if (this.isOver) return;
 
       const dropY = 100;
+
+      // 箱の内側からはみ出さないよう X を制限する
       const x = Phaser.Math.Clamp(pointer.x, box.left + baseRadius, box.right - baseRadius);
 
       const ball = this.spawnBall(x, dropY, 0);
       this.balls.push(ball);
 
-      // 落とすたびにスコアを増やして表示を更新
       this.score += 1;
       this.scoreText.setText('スコア: ' + this.score);
     });
 
-    // 同じ段階のボール同士だけ合体して、1段階上のボールを作る
     this.matter.world.on('collisionstart', (event) => {
       for (const pair of event.pairs) {
         const ballA = pair.bodyA.gameObject;
         const ballB = pair.bodyB.gameObject;
         if (!ballA || !ballB) continue;
         if (this.pendingRemoval.has(ballA) || this.pendingRemoval.has(ballB)) continue;
-        // 同じ大きさのときだけ合体する（違う大きさはぶつかるだけ）
+        // 同じ段階どうしだけ合体する（違う大きさはぶつかるだけ）
         if (ballA.grade !== ballB.grade) continue;
 
         this.pendingRemoval.add(ballA);
@@ -108,14 +96,13 @@ class GameScene extends Phaser.Scene {
     });
   }
 
-  // 段階からボールを作る。半径 = 20 + 段階*10、色は COLORS から選ぶ
   spawnBall(x, y, grade) {
     const radius = 20 + grade * 10;
     const color = COLORS[Phaser.Math.Clamp(grade, 0, COLORS.length - 1)];
 
     const ball = this.add.circle(x, y, radius, color);
     ball.grade = grade;
-    ball.radius = radius; // 線の判定などで使うので半径も持たせておく
+    ball.radius = radius; // 線の判定などで使うので半径を持たせておく
     this.matter.add.gameObject(ball, {
       shape: {
         type: 'circle',
@@ -126,7 +113,6 @@ class GameScene extends Phaser.Scene {
   }
 
   update(time, delta) {
-    // 消す予定を片づける
     if (this.pendingRemoval.size > 0) {
       for (const ball of this.pendingRemoval) {
         Phaser.Utils.Array.Remove(this.balls, ball);
@@ -135,7 +121,6 @@ class GameScene extends Phaser.Scene {
       this.pendingRemoval.clear();
     }
 
-    // 合体後のボールを作る
     if (this.pendingMerge.length > 0) {
       for (const m of this.pendingMerge) {
         const ball = this.spawnBall(m.x, m.y, m.grade);
@@ -146,7 +131,7 @@ class GameScene extends Phaser.Scene {
 
     if (this.isOver) return;
 
-    // 止まっているボールの上端が線を超えていたらゲームオーバー
+    // 落下中は速いので、止まって線を超え続けたときだけゲームオーバー（誤検出を防ぐ）
     for (const ball of this.balls) {
       if (!ball.body) continue;
       const isSlow = ball.body.speed < 1;
@@ -158,7 +143,6 @@ class GameScene extends Phaser.Scene {
       ball.overLineTime = (ball.overLineTime ?? 0) + delta;
       if (ball.overLineTime > 1000) {
         this.isOver = true;
-        // スコアを結果画面へ渡す
         this.scene.start('GameOver', { score: this.score });
         return;
       }

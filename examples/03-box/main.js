@@ -18,15 +18,12 @@ new Phaser.Game({
       };
 
       const g = this.add.graphics();
-      // 左の壁
       g.fillStyle("#e74c3c", 1);
       g.fillRect(box.left - box.wall, box.top, box.wall, box.bottom - box.top);
 
-      // 右の壁
       g.fillStyle("#2ecc71", 1);
       g.fillRect(box.right, box.top, box.wall, box.bottom - box.top);
 
-      // 床
       g.fillStyle("#3498db", 1);
       g.fillRect(box.left - box.wall, box.bottom, box.right - box.left + box.wall * 2, box.wall);
 

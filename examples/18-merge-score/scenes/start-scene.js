@@ -1,4 +1,4 @@
-// スタート画面。
+// スタート画面
 
 class StartScene extends Phaser.Scene {
   constructor() {

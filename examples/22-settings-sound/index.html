@@ -4,14 +4,6 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>21 設定で音を切り替える</title>
-    <!--
-      このステップで確認すること:
-      スタート画面で「効果音」「BGM」の ON/OFF を切り替えられる。
-      設定は localStorage に保存され、次回も引き継がれる。
-
-      画像: twemoji CC-BY 4.0 / 効果音: Kenney CC0 / BGM: 自作 CC0。
-      詳細は assets/CREDITS.txt を参照。
-    -->
     <style>
       body {
         margin: 0;
@@ -25,7 +17,6 @@
       }
     </style>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.90.0/phaser.min.js"></script>
-    <!-- 各シーン → 起動 の順に読み込む -->
     <script src="scenes/start-scene.js" defer></script>
     <script src="scenes/game-scene.js" defer></script>
     <script src="scenes/gameover-scene.js" defer></script>

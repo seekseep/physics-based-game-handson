@@ -1,5 +1,4 @@
 // 15-merge-same-size: 同じ大きさのボール同士のときだけ合体する（違うサイズはぶつかるだけ）。
-// 読み込み順（index.html を参照）: scenes/*.js → main.js
 
 new Phaser.Game({
   type: Phaser.AUTO,

@@ -1,5 +1,4 @@
 // 21-bgm: BGM をループ再生する。
-// 読み込み順（index.html を参照）: scenes/*.js → main.js
 
 new Phaser.Game({
   type: Phaser.AUTO,

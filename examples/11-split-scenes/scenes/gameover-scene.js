@@ -1,4 +1,4 @@
-// ゲームオーバー画面。クリックでスタートに戻る。
+// ゲームオーバー画面
 
 class GameOverScene extends Phaser.Scene {
   constructor() {

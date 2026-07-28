@@ -1,4 +1,3 @@
-// スタート画面
 class StartScene extends Phaser.Scene {
   constructor() {
     super('Start');
@@ -23,12 +22,10 @@ class StartScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setInteractive({ useHandCursor: true });
 
-    // クリックでゲーム開始
     startText.on('pointerdown', () => this.scene.start('Game'));
   }
 }
 
-// ゲーム画面
 class GameScene extends Phaser.Scene {
   constructor() {
     super('Game');
@@ -43,48 +40,38 @@ class GameScene extends Phaser.Scene {
       wall: 12
     };
     const maxDrops = 10;
-    const lineY = 190; // ゲームオーバーの線の高さ（今はまだ表示だけ）
+    const lineY = 190;
 
     this.dropCount = 0;
 
-    // 箱を描く（見た目）
     const g = this.add.graphics();
-    // 左の壁
     g.fillStyle("#e74c3c", 1);
     g.fillRect(box.left - box.wall, box.top, box.wall, box.bottom - box.top);
 
-    // 右の壁
     g.fillStyle("#2ecc71", 1);
     g.fillRect(box.right, box.top, box.wall, box.bottom - box.top);
 
-    // 床
     g.fillStyle("#3498db", 1);
     g.fillRect(box.left - box.wall, box.bottom, box.right - box.left + box.wall * 2, box.wall);
 
-    // ゲームオーバーの線を赤で引く（今は表示だけ）
     g.lineStyle(2, "#c0392b", 0.8);
     g.beginPath();
     g.moveTo(box.left, lineY);
     g.lineTo(box.right, lineY);
     g.strokePath();
 
-    // 箱を静的な物理ボディにする（見た目の長方形と同じ位置）
     const wallH = box.bottom - box.top;
     const wallCY = (box.top + box.bottom) / 2;
-    // 左の壁
     this.matter.add.rectangle(box.left - box.wall / 2, wallCY, box.wall, wallH, { isStatic: true });
-    // 右の壁
     this.matter.add.rectangle(box.right + box.wall / 2, wallCY, box.wall, wallH, { isStatic: true });
-    // 床
     const floorW = box.right - box.left + box.wall * 2;
     this.matter.add.rectangle((box.left + box.right) / 2, box.bottom + box.wall / 2, floorW, box.wall, { isStatic: true });
 
-    // タップした X からボールを落とす（Y は固定の高さ）
     this.input.on('pointerdown', (pointer) => {
       const radius = 25;
       const dropY = 100;
 
-      // X はタップ位置。ただし箱の内側からはみ出さないよう制限する
+      // 箱の内側からはみ出さないよう X を制限する
       const x = Phaser.Math.Clamp(pointer.x, box.left + radius, box.right - radius);
 
       const ball = this.add.circle(x, dropY, radius, "#333333");
@@ -97,8 +84,6 @@ class GameScene extends Phaser.Scene {
       });
 
       this.dropCount += 1;
-
-      // 10個落としたらゲームオーバー
       if (this.dropCount >= maxDrops) {
         this.scene.start('GameOver');
       }
@@ -106,7 +91,6 @@ class GameScene extends Phaser.Scene {
   }
 }
 
-// ゲームオーバー画面
 class GameOverScene extends Phaser.Scene {
   constructor() {
     super('GameOver');

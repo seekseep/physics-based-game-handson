@@ -1,5 +1,4 @@
 // 13-merge-grow: 合体すると半径に一定値を足した大きいボールになる。
-// 読み込み順（index.html を参照）: scenes/*.js → main.js
 
 new Phaser.Game({
   type: Phaser.AUTO,

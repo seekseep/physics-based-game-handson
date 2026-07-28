@@ -1,5 +1,4 @@
 // 16-drop-count: ボールを落とすたびに数値が増えて表示される。
-// 読み込み順（index.html を参照）: scenes/*.js → main.js
 
 new Phaser.Game({
   type: Phaser.AUTO,

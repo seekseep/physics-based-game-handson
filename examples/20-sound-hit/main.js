@@ -1,5 +1,4 @@
 // 20-sound-hit: 落とす音・合体音を鳴らす。
-// 読み込み順（index.html を参照）: scenes/*.js → main.js
 
 new Phaser.Game({
   type: Phaser.AUTO,

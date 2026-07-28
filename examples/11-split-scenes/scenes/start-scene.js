@@ -1,4 +1,4 @@
-// スタート画面。クリックで Game シーンへ移る。
+// スタート画面
 
 class StartScene extends Phaser.Scene {
   constructor() {
@@ -24,7 +24,6 @@ class StartScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setInteractive({ useHandCursor: true });
 
-    // クリックでゲーム開始
     startText.on('pointerdown', () => this.scene.start('Game'));
   }
 }

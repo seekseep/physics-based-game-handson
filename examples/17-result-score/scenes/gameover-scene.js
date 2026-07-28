@@ -1,11 +1,10 @@
-// ゲームオーバー画面。
+// ゲームオーバー画面
 
 class GameOverScene extends Phaser.Scene {
   constructor() {
     super('GameOver');
   }
 
-  // 前のシーンから渡されたスコアを受け取る
   init(data) {
     this.finalScore = data.score ?? 0;
   }
