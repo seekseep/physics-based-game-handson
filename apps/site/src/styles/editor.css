@@ -47,6 +47,7 @@
 
 .editor__body {
   display: grid;
+  margin-top: 0;
   grid-template-columns: minmax(140px, 200px) 1fr;
 }
 
@@ -73,6 +74,7 @@
   font-size: var(--sl-text-xs);
   white-space: nowrap;
   cursor: pointer;
+  margin: 0;
 }
 
 .editor__file:hover {
@@ -88,10 +90,12 @@
 /* 右: コード */
 .editor__code {
   min-width: 0; /* グリッド内で横スクロールを許可する */
+  margin-top: 0;
 }
 
 .editor__pane {
   display: none;
+  margin-top: 0;
 }
 
 .editor__pane.is-active {
@@ -117,7 +121,8 @@
 /* 行番号。EC は各行を <div class="ec-line"><div class="code">…</div></div> で出力するので、
    カウンタで行番号を振り、コード先頭にガター風の番号を差し込む。 */
 .editor__pane .expressive-code code {
-  counter-reset: editor-ln;
+  counter-reset: ededitor__codeitor-ln;
+  padding-top: 0;
 }
 
 .editor__pane .ec-line {
