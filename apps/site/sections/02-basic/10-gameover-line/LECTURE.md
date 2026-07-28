@@ -1,0 +1,99 @@
+---
+docs: true
+title: 10 線を超えるとゲームオーバー
+---
+
+# 10 線を超えるとゲームオーバー
+
+いよいよ本命のルールにします。「10 個で終わり」をやめて、**ボールが積み上がって線を超えたら
+ゲームオーバー**に変えます。ここで初めて `update`（毎フレーム呼ばれる処理）を使います。
+
+## 落とした数のかわりに、ボールの一覧を持つ
+
+判定には「今ある全ボールの位置」を見たいので、`create()` の状態を作り直します。
+`dropCount` / `maxDrops` は使わなくなり、代わりに次を持たせます。
+
+```js
+    this.radius = 25;
+    this.lineY = 190;
+    this.balls = [];
+    this.isOver = false;
+```
+
+- `this.balls` … 落としたボールをためておく配列（判定でひとつずつ見ます）。
+- `this.isOver` … すでにゲームオーバーになったか。二重に遷移しないための旗。
+- `radius` / `lineY` を `this.` に載せたのは、`update` からも参照するためです。
+
+線を描く部分は前の節と同じですが、`lineY` を `this.lineY` に変えておきます。
+
+## 落とす処理を調整する
+
+落とすたびに、作ったボールを一覧に加えます。ゲームオーバー後は落とせないようにもします。
+
+```js
+    this.input.on('pointerdown', (pointer) => {
+      if (this.isOver) return;
+
+      const dropY = 100;
+      const x = Phaser.Math.Clamp(pointer.x, box.left + this.radius, box.right - this.radius);
+
+      const ball = this.add.circle(x, dropY, this.radius, '#333333');
+      this.matter.add.gameObject(ball, {
+        shape: { type: 'circle', radius: this.radius },
+      });
+
+      this.balls.push(ball);
+    });
+```
+
+## 毎フレーム、線を超えていないか調べる
+
+`update(time, delta)` はシーンが動いている間、毎フレーム自動で呼ばれます（`delta` は前フレームからの
+経過ミリ秒）。ここで全ボールを調べます。
+
+素朴に「線を超えたら即ゲームオーバー」にすると、落下中に一瞬跨いだだけで負けになってしまいます。
+そこで **「ほぼ止まっている（`speed < 1`）ボールが、線を超えた状態を一定時間（1 秒）続けたら」** 
+だけを負けと判定します。
+
+```js
+  update(time, delta) {
+    if (this.isOver) return;
+
+    // 落下中は速いので、止まって線を超え続けたときだけゲームオーバー（誤検出を防ぐ）
+    for (const ball of this.balls) {
+      if (!ball.body) continue;
+      const isSlow = ball.body.speed < 1;
+      const top = ball.y - this.radius;
+      if (!isSlow || top >= this.lineY) {
+        ball.overLineTime = 0;
+        continue;
+      }
+      ball.overLineTime = (ball.overLineTime ?? 0) + delta;
+      if (ball.overLineTime > 1000) {
+        this.isOver = true;
+        this.scene.start('GameOver');
+        return;
+      }
+    }
+  }
+```
+
+読み方:
+
+- `ball.body.speed` … Matter が計算しているそのボールの速さ。`< 1` なら「ほぼ静止」。
+- `top = ball.y - this.radius` … ボールの**上端**の Y。これが `lineY` より上（小さい）＝線を超えている。
+- 条件を満たさないフレームは `overLineTime` を 0 に戻す（＝連続していないとリセット）。
+- 満たすフレームが続くと `overLineTime` に `delta` を足し込み、`1000`（ミリ秒）を超えたら負け。
+
+`?? 0` は「まだ値が無ければ 0 として扱う」書き方です。ボールごとに「線を超え続けた時間」を
+持たせています。
+
+## 動かす
+
+わざとボールを片側に高く積んでみてください。線を超えて 1 秒ほど静止するとゲームオーバーになります。
+落としている最中に一瞬跨いだだけでは負けにならないことも確認できます。
+
+これで「遊べる骨組み」が完成しました。次の節では、増えてきたコードを整理するために、
+ファイルを分割します。
+
+::checkpoint

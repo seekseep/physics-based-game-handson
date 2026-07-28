@@ -1,0 +1,92 @@
+---
+docs: true
+title: 01 ボールを表示する
+---
+
+# 01 ボールを表示する
+
+最初の一歩は、画面の中央に円（＝これから育てていく「ボール」）を 1 個表示するだけです。
+物理も操作もまだありません。まずは **Phaser が起動して絵が描ける** ことを確認します。
+
+## プロジェクトのフォルダを作る
+
+作業用のフォルダを 1 つ作り、その中に空の `index.html` と `main.js` を置きます。
+
+```text
+01-ball/
+├─ index.html
+└─ main.js
+```
+
+## Phaser を読み込む HTML を用意する
+
+`index.html` を次のように書きます。やっていることは 3 つだけです。
+
+1. Canvas を画面中央に置くための最小限の CSS
+2. CDN から Phaser 本体を読み込む
+3. 自分の `main.js` を読み込む
+
+```html
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>01 ボールを表示する</title>
+    <style>
+      body {
+        margin: 0;
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        background: #222;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.90.0/phaser.min.js"></script>
+    <script src="main.js" defer></script>
+  </head>
+  <body></body>
+</html>
+```
+
+`defer` は「HTML を読み終えてから `main.js` を実行する」という指定です。これで Phaser 本体が
+先に読み込まれた状態で自分のコードが動きます。
+
+## ボールを描く
+
+`main.js` で Phaser を起動します。`new Phaser.Game({ ... })` にゲームの設定を渡すだけです。
+
+```js
+new Phaser.Game({
+  type: Phaser.AUTO,
+  width: 400,
+  height: 600,
+  backgroundColor: '#fdf6e3',
+  scene: {
+    create: function () {
+      this.add.circle(200, 300, 30, '#333333');
+    },
+  },
+});
+```
+
+ポイントを 1 行ずつ見ていきます。
+
+- `type: Phaser.AUTO` … 描画方式（WebGL / Canvas）を Phaser に自動で選ばせます。
+- `width` / `height` … ゲーム画面の大きさ。縦長（400×600）にしておきます。
+- `backgroundColor` … 背景色。
+- `scene.create` … 画面を組み立てる関数。ここが最初に 1 回だけ呼ばれます。
+- `this.add.circle(200, 300, 30, '#333333')` … 中央（x=200, y=300）に半径 30 の円を置きます。
+
+`create` の中の `this` は「今表示しているシーン」を指します。`this.add.circle(...)` で
+シーンに円を追加する、という読み方をします。
+
+## 動かす
+
+`index.html` をブラウザで開くと、クリーム色の画面の中央に灰色の円が 1 個表示されます。
+まだ落ちも動きもしませんが、これで Phaser の起動と描画ができました。
+
+::checkpoint

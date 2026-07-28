@@ -1,0 +1,83 @@
+---
+docs: true
+title: 02 合体すると大きくなる
+---
+
+# 02 合体すると大きくなる
+
+前の節では合体しても大きさは同じでした。この節では、**合体したらひと回り大きいボールを
+新しく作り直す**ようにします。スイカゲームの「合体で育つ」核です。
+
+合体では「両方消して、少し大きい 1 個を中間の位置に作る」という流れにします。ボールを作る処理は
+これから何度も使うので、まず**メソッドに切り出し**ます。
+
+## ボール生成をメソッドにまとめる
+
+`create()` の中に直接書いていた「円を作って物理ボディにする」を、`spawnBall(x, y, radius)` に
+まとめます。半径は判定でも使うので、ボール自身に `radius` を持たせておきます。
+
+```js
+  spawnBall(x, y, radius) {
+    const ball = this.add.circle(x, y, radius, '#333333');
+    ball.radius = radius; // 線の判定などで使うので半径を持たせておく
+    this.matter.add.gameObject(ball, {
+      shape: { type: 'circle', radius: radius },
+    });
+    return ball;
+  }
+```
+
+`create()` の落とす処理は、このメソッドを呼ぶだけになります。半径の基準値 `ballRadius`（20）と
+合体で足す量 `grow`（10）も用意します。
+
+```js
+    const ballRadius = 20;
+    const grow = 10;
+    // ...
+    const ball = this.spawnBall(x, dropY, ballRadius);
+    this.balls.push(ball);
+```
+
+X を箱に収める `Clamp` も、`this.radius` ではなく `ballRadius` を使うように直します。
+
+## 合体するときの情報を貯める
+
+消すのと同じように、「新しく作る大きいボール」も**その場では作らず予定に貯めます**。
+`create()` の状態に `this.pendingMerge = []` を足し、衝突処理で **両方**を消す予定にしつつ、
+合体後のボールの情報を積みます。
+
+```js
+        this.pendingRemoval.add(ballA);
+        this.pendingRemoval.add(ballB);
+        this.pendingMerge.push({
+          x: (ballA.x + ballB.x) / 2,
+          y: (ballA.y + ballB.y) / 2,
+          radius: ballA.radius + grow,
+        });
+```
+
+中間の位置に、`radius + grow` の大きさで作る、という予定です。
+
+## 予定どおり新しいボールを作る
+
+`update()` で、消す処理のあとに合体予定を処理します。
+
+```js
+    if (this.pendingMerge.length > 0) {
+      for (const m of this.pendingMerge) {
+        const ball = this.spawnBall(m.x, m.y, m.radius);
+        this.balls.push(ball);
+      }
+      this.pendingMerge.length = 0;
+    }
+```
+
+ゲームオーバー判定の `top` も、固定の `this.radius` ではなく、ボールごとの `ball.radius` を
+使うように直します（`const top = ball.y - ball.radius;`）。
+
+## 動かす
+
+同じボールをぶつけると、消えて**ひと回り大きい**ボールが生まれます。何度か重ねて、だんだん
+大きく育つのを確かめてください。次の節で、大きさに応じて色を変えます。
+
+::checkpoint

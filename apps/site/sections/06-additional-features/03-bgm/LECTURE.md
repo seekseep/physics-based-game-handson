@@ -1,0 +1,45 @@
+---
+docs: true
+title: 03 BGM を流す
+---
+
+# 03 BGM を流す
+
+ゲーム中ずっと流れる **BGM** をループ再生します。効果音（1 回鳴らす）との違いは、「ループする」
+ことと「ゲーム画面を抜けるときに止める」ことです。
+
+BGM は本教材用に自作したループ曲（CC0）を `assets/bgm.wav` として同梱しています。
+
+## BGM を読み込む
+
+`preload()` に 1 行足します。
+
+```js
+    this.load.audio('bgm', 'assets/bgm.wav');
+```
+
+## ループ再生し、画面を抜けたら止める
+
+`create()` で BGM を用意して再生します。`this.sound.add(...)` は「鳴らす準備をして手元に持っておく」
+命令で、あとで止めたいので `this.bgm` に覚えておきます。
+
+```js
+    // シーンを抜けるとき止める
+    this.bgm = this.sound.add('bgm', { loop: true, volume: 0.4 });
+    this.bgm.play();
+    this.events.once('shutdown', () => this.bgm.stop());
+```
+
+- `{ loop: true }` … 終わったら最初から繰り返します。
+- `{ volume: 0.4 }` … 効果音より控えめの音量に。
+- `this.events.once('shutdown', ...)` … このシーンが終わる（ゲームオーバーでスタートに戻るなど）
+  タイミングで一度だけ呼ばれます。ここで `stop()` しないと、画面を抜けても BGM が鳴りっぱなしに
+  なってしまいます。
+
+## 動かす
+
+ゲーム画面に入ると BGM が流れ始め、ゲームオーバーで止まります。もう一度遊ぶと、また流れます。
+
+次の節では、この効果音と BGM を**設定で ON/OFF できる**ようにします。
+
+::checkpoint
