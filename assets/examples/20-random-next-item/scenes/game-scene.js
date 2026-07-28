@@ -110,6 +110,7 @@ class GameScene extends Phaser.Scene {
         type: 'circle',
         radius: radius
       },
+      restitution: 0.2, // 跳ね返りの強さ（0=跳ねない 〜 1=よく跳ねる）
     });
     return ball;
   }
