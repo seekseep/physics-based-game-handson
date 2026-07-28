@@ -1,13 +1,17 @@
 ---
 docs: true
-title: 02 効果音を鳴らす
+title: 効果音を鳴らす
 ---
 
 # 02 効果音を鳴らす
 
+![効果音を鳴らす](./images/00-thumbnail.svg)
+
 落とした瞬間と、合体した瞬間に**効果音**を鳴らします。音が付くと操作の手応えが大きく変わります。
 
 効果音は Kenney の Interface Sounds（CC0）を `assets/` に同梱しています（`drop.wav` / `merge.wav`）。
+
+> **今回さわる `game/`:** `scenes/game-scene.js` を書き換え / `assets/`（効果音）を追加
 
 ## 音を読み込む
 
@@ -46,4 +50,6 @@ title: 02 効果音を鳴らす
 
 フルーツを落とすとポンと音が鳴り、合体でも音が鳴ります。次の節で、ずっと流れる BGM を足します。
 
-::checkpoint
+::preview[このステップの完成イメージ（実際に触って動かせます）]
+
+::checkpoint{open="main.js"}

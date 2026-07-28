@@ -19,6 +19,7 @@
 
 import { cp, glob, mkdir, readdir, readFile, writeFile, rm, stat } from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 import { loadAstroConfig } from './libs/astro-config.mjs';
 import { expandCheckpoints } from './libs/checkpoint.mjs';
@@ -219,7 +220,12 @@ async function findPublishableMarkdown() {
   return result;
 }
 
-async function main() {
+/**
+ * ROOT 配下の `docs: true` マークダウンを src/content/docs/ に一括同期する。
+ * CLI (`node scripts/sync-lectures.mjs`) からも、dev 監視インテグレーション
+ * (src/integrations/lecture-sync.mjs) からも呼べるよう export する。
+ */
+export async function syncLectures() {
   const config = await loadAstroConfig();
   await cleanDocsDir();
   await mkdir(DOCS_DIR, { recursive: true });
@@ -249,7 +255,10 @@ async function main() {
   console.log('[sync-lectures] done');
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+// CLI として直接実行されたときだけ走らせる（import 時に副作用を出さない）。
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  syncLectures().catch((err) => {
+    console.error(err);
+    process.exit(1);
+  });
+}

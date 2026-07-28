@@ -1,4 +1,4 @@
-// 14-merge-color: ボールのサイズ（段階）に応じて色を変える。
+// ボールのサイズ（段階）に応じて色を変える。
 
 new Phaser.Game({
   type: Phaser.AUTO,

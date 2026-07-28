@@ -71,15 +71,19 @@ export default function remarkEditor() {
         files.push({ name, code });
       });
 
+      // デフォルトで開くファイル（open 属性で指定）。無ければ先頭。
+      let activeIndex = attrs.open ? files.findIndex((f) => f.name === attrs.open) : -1;
+      if (activeIndex === -1) activeIndex = 0;
+
       const fileButtons = files.map((f, i) =>
-        el('button', ['editor__file', ...(i === 0 ? ['is-active'] : [])], [text(f.name)], {
+        el('button', ['editor__file', ...(i === activeIndex ? ['is-active'] : [])], [text(f.name)], {
           type: 'button',
           'data-file': f.name,
         }),
       );
 
       const panes = files.map((f, i) =>
-        el('div', ['editor__pane', ...(i === 0 ? ['is-active'] : [])], [f.code], {
+        el('div', ['editor__pane', ...(i === activeIndex ? ['is-active'] : [])], [f.code], {
           'data-file': f.name,
         }),
       );

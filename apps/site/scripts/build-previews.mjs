@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 各レクチャーの「動くコード」（`<lec>/example/`）を site/public/preview/<sec>-<lec>/ に
+ * 各レクチャーの「動くコード」（`<lec>/example/`）を public/preview/<sec>-<lec>/ に
  * コピーする。`::checkpoint` / `::preview` が読み込むライブプレビューの実体はここに置かれる。
  *
  * 対象: sections/<sec>/<lec>/example/index.html を持つレクチャー（ブラウザで動く静的サンプル）。
@@ -44,7 +44,7 @@ async function main() {
     const srcAbs = path.join(ROOT, ...exampleDirOf(lectureRel).split('/'));
     const destAbs = path.join(PREVIEW_DIR, previewNameOf(sec, lec));
     const rels = await copyTree(srcAbs, destAbs, { ignoreDirs: IGNORE_DIRS, ignoreNames: IGNORE_NAMES });
-    console.log(`[build-previews] ${lectureRel}/example -> site/public/preview/${previewNameOf(sec, lec)}/ (${rels.length} files)`);
+    console.log(`[build-previews] ${lectureRel}/example -> public/preview/${previewNameOf(sec, lec)}/ (${rels.length} files)`);
   }
 
   console.log('[build-previews] done');

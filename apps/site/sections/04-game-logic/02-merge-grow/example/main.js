@@ -1,4 +1,4 @@
-// 13-merge-grow: 合体すると半径に一定値を足した大きいボールになる。
+// 合体すると半径に一定値を足した大きいボールになる。
 
 new Phaser.Game({
   type: Phaser.AUTO,

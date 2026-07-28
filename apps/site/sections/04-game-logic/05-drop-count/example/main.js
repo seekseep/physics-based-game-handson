@@ -1,4 +1,4 @@
-// 16-drop-count: ボールを落とすたびに数値が増えて表示される。
+// ボールを落とすたびに数値が増えて表示される。
 
 new Phaser.Game({
   type: Phaser.AUTO,

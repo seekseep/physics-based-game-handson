@@ -1,4 +1,4 @@
-// 17-result-score: ゲーム中のスコアを結果画面に引き継いで表示する。
+// ゲーム中のスコアを結果画面に引き継いで表示する。
 
 new Phaser.Game({
   type: Phaser.AUTO,

@@ -1,21 +1,25 @@
 ---
 docs: true
-title: 11 シーンごとにファイルを分ける
+title: シーンごとにファイルを分ける
 ---
 
 # 11 シーンごとにファイルを分ける
+
+![シーンごとにファイルを分ける](./images/00-thumbnail.svg)
 
 `main.js` が長くなってきました。この節では**挙動を一切変えず**、コードをシーンごとの
 ファイルに分けて整理します（いわゆるリファクタリングの回です）。この先の実装章は、
 この分割された形を土台に進めます。
 
+> **今回さわる `game/`:** `main.js` を書き換え / `scenes/start-scene.js`・`scenes/game-scene.js`・`scenes/gameover-scene.js` を追加 / `index.html` を書き換え
+
 ## どう分けるか
 
 シーンのクラスを 3 つのファイルに切り出し、`main.js` にはゲームの起動だけを残します。
-分割後のファイル構成はこうなります。
+これまで育ててきた `game/` は、この節から `scenes/` フォルダが加わってこうなります。
 
 ```text
-11-split-scenes/
+game/
 ├─ index.html
 ├─ main.js            起動のみ（new Phaser.Game）
 └─ scenes/
@@ -55,7 +59,7 @@ title: 11 シーンごとにファイルを分ける
 `main.js` は起動だけになります。
 
 ```js
-// 11-split-scenes: 10 と挙動は同じ。コードをファイルごとに分けて整理する。
+// 10 と挙動は同じ。コードをファイルごとに分けて整理する。
 
 new Phaser.Game({
   type: Phaser.AUTO,
@@ -78,4 +82,6 @@ new Phaser.Game({
 > ここで一度、[03. 解説1 — ゲームの仕組み](../../03-game-engine/) を読むと、ここまで書いてきた
 > 物理・Canvas・シーンの理解が固まります。
 
-::checkpoint
+::preview[このステップの完成イメージ（実際に触って動かせます）]
+
+::checkpoint{open="main.js"}

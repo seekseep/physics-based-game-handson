@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * 各レクチャーの動くコード（`<lec>/example/`）を ZIP 化し、site/public/downloads/ に出力する。
+ * 各レクチャーの動くコード（`<lec>/example/`）を ZIP 化し、public/downloads/ に出力する。
  *
  * 対象: sections/<sec>/<lec>/example/index.html を持つレクチャー。
- * 出力: site/public/downloads/<sec>-<lec>.zip
- *       ZIP 内のルートフォルダは <lec>/（展開すると名前付きフォルダができる）。
+ * 出力: public/downloads/<sec>-<lec>.zip
+ *       ZIP 内のルートフォルダは常に game/（どの節を解凍しても game/ になり、
+ *       前の game/ に上書き展開すればそのまま育てていける）。
  *
  * 中身は example/ 配下のファイルすべて（作業ツリー直読み。git 追跡は問わない）。
  * node_modules/ や .DS_Store のような雑多なものだけ除外する。
@@ -47,7 +48,7 @@ async function zipLecture(lectureRel) {
     archive.on('error', reject);
     archive.pipe(output);
     for (const rel of files) {
-      archive.file(path.join(exampleAbs, ...rel.split('/')), { name: path.posix.join(lec, rel) });
+      archive.file(path.join(exampleAbs, ...rel.split('/')), { name: path.posix.join('game', rel) });
     }
     archive.finalize();
   });
@@ -65,7 +66,7 @@ async function main() {
   for (const lectureRel of lectures) {
     const [, sec, lec] = lectureRel.split('/');
     const count = await zipLecture(lectureRel);
-    console.log(`[build-downloads] ${lectureRel}/example -> site/public/downloads/${zipBasenameFor(sec, lec)} (${count} files)`);
+    console.log(`[build-downloads] ${lectureRel}/example -> public/downloads/${zipBasenameFor(sec, lec)} (${count} files)`);
   }
 
   console.log('[build-downloads] done');

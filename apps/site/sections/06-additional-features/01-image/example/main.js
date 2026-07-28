@@ -1,4 +1,4 @@
-// 19-image: ボールを twemoji のフルーツ画像で描く。段階ごとに違うフルーツ。
+// ボールを twemoji のフルーツ画像で描く。段階ごとに違うフルーツ。
 
 new Phaser.Game({
   type: Phaser.AUTO,

@@ -1,4 +1,4 @@
-// 22-bgm: BGM をループ再生する。
+// BGM をループ再生する。
 
 new Phaser.Game({
   type: Phaser.AUTO,

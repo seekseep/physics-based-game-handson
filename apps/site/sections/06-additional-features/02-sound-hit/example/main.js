@@ -1,4 +1,4 @@
-// 21-sound-hit: 落とす音・合体音を鳴らす。
+// 落とす音・合体音を鳴らす。
 
 new Phaser.Game({
   type: Phaser.AUTO,

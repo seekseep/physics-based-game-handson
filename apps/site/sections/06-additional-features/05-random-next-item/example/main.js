@@ -1,4 +1,4 @@
-// random-next-item: 設定に加え、落とすフルーツを下から3段階の中からランダムに選ぶ。
+// 設定に加え、落とすフルーツを下から3段階の中からランダムに選ぶ。
 
 new Phaser.Game({
   type: Phaser.AUTO,

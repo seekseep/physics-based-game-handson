@@ -1,14 +1,18 @@
 ---
 docs: true
-title: 03 BGM を流す
+title: BGM を流す
 ---
 
 # 03 BGM を流す
+
+![BGMを流す](./images/00-thumbnail.svg)
 
 ゲーム中ずっと流れる **BGM** をループ再生します。効果音（1 回鳴らす）との違いは、「ループする」
 ことと「ゲーム画面を抜けるときに止める」ことです。
 
 BGM は本教材用に自作したループ曲（CC0）を `assets/bgm.wav` として同梱しています。
+
+> **今回さわる `game/`:** `scenes/game-scene.js` を書き換え / `assets/`（BGM）を追加
 
 ## BGM を読み込む
 
@@ -42,4 +46,6 @@ BGM は本教材用に自作したループ曲（CC0）を `assets/bgm.wav` と�
 
 次の節では、この効果音と BGM を**設定で ON/OFF できる**ようにします。
 
-::checkpoint
+::preview[このステップの完成イメージ（実際に触って動かせます）]
+
+::checkpoint{open="main.js"}

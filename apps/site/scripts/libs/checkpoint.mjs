@@ -22,7 +22,7 @@ import path from 'node:path';
 import { walkFiles } from './fs-walk.mjs';
 import { downloadUrlFor, previewUrlFor } from './naming.mjs';
 
-const CHECKPOINT_RE = /^::checkpoint(?:\[([^\]]*)\])?\s*$/;
+const CHECKPOINT_RE = /^::checkpoint(?:\[([^\]]*)\])?(?:\{([^}]*)\})?\s*$/;
 const PREVIEW_RE = /^::preview(?:\[([^\]]*)\])?(?:\{([^}]*)\})?\s*$/;
 
 const IGNORE_DIRS = new Set(['node_modules', '.git']);
@@ -63,13 +63,14 @@ function parseAttrs(s) {
 }
 
 /** 現在レクチャーの example/ から、簡易エディタ UI ブロック（Markdown）を作る。 */
-async function buildEditorBlock({ exampleAbs, sec, lec, base }) {
+async function buildEditorBlock({ exampleAbs, sec, lec, base, open }) {
   const all = await walkFiles(exampleAbs, { ignoreDirs: IGNORE_DIRS, ignoreNames: IGNORE_NAMES });
   const codeFiles = sortFiles(all.filter((rel) => CODE_EXT.has(path.extname(rel).toLowerCase())));
 
   const zipUrl = downloadUrlFor(base, sec, lec);
   const out = [];
-  out.push(`::::editor{zip="${zipUrl}"}`);
+  const openAttr = open ? ` open="${open}"` : '';
+  out.push(`::::editor{zip="${zipUrl}"${openAttr}}`);
   for (const rel of codeFiles) {
     const lang = CODE_EXT.get(path.extname(rel).toLowerCase());
     const content = (await readFile(path.join(exampleAbs, ...rel.split('/')), 'utf8')).replace(/\n+$/, '');
@@ -87,6 +88,9 @@ function buildPreviewBlock({ base, sec, lec, caption }) {
   const cap = caption ? `<figcaption class="lecture-preview__caption">${caption}</figcaption>` : '';
   return (
     `<figure class="lecture-preview">` +
+    `<div class="lecture-preview__bar">` +
+    `<button type="button" class="lecture-preview__reload" title="プレビューを再読み込み">↻ 再読み込み</button>` +
+    `</div>` +
     `<iframe class="lecture-preview__frame" src="${src}" title="ライブプレビュー" loading="lazy"></iframe>` +
     cap +
     `</figure>`
@@ -106,7 +110,8 @@ export async function expandCheckpoints(body, { lectureAbsDir, sec, lec, base })
   for (const line of lines) {
     const cp = line.match(CHECKPOINT_RE);
     if (cp) {
-      out.push(await buildEditorBlock({ exampleAbs, sec, lec, base }));
+      const cpAttrs = parseAttrs(cp[2]);
+      out.push(await buildEditorBlock({ exampleAbs, sec, lec, base, open: cpAttrs.open }));
       continue;
     }
     const pv = line.match(PREVIEW_RE);

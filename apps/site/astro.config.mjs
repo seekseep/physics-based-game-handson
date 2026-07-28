@@ -9,6 +9,7 @@ import remarkQuestions from './src/plugins/remark-questions.mjs';
 import remarkDownload from './src/plugins/remark-download.mjs';
 import remarkEditor from './src/plugins/remark-editor.mjs';
 import remarkScript from './src/plugins/remark-script.mjs';
+import lectureSync from './src/integrations/lecture-sync.mjs';
 
 // GitHub リポジトリ URL。sync-lectures.mjs / build-downloads.mjs が
 // libs/astro-config.mjs 経由でここ（repoUrl）を読む。リポジトリを変えたらここだけ直す。
@@ -31,6 +32,12 @@ const editorClient = readFileSync(
 // `:::script` の実行 client（<script type="text/plain" class="run-on-load"> を実行）。
 const runScripts = readFileSync(
   fileURLToPath(new URL('./src/scripts/run-scripts.js', import.meta.url)),
+  'utf8',
+);
+
+// `::preview` のライブプレビュー再読み込みボタンの client。全ページに inline 注入。
+const previewClient = readFileSync(
+  fileURLToPath(new URL('./src/scripts/preview-client.js', import.meta.url)),
   'utf8',
 );
 
@@ -79,6 +86,8 @@ export default defineConfig({
     ],
   },
   integrations: [
+    // dev 中に sections/**・README.md を監視して src/content/docs を再生成（HMR 用）。
+    lectureSync(),
     // starlight より前に登録して、callout 変換を asides より先に走らせる。
     calloutIntegration(),
     starlight({
@@ -99,6 +108,8 @@ export default defineConfig({
         { tag: 'script', content: editorClient },
         // `:::script` の実行 client。
         { tag: 'script', content: runScripts },
+        // `::preview` の再読み込みボタン client。
+        { tag: 'script', content: previewClient },
       ],
       defaultLocale: 'root',
       locales: {

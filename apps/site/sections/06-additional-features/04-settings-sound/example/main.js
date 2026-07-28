@@ -1,4 +1,4 @@
-// 23-settings-sound: 設定で効果音・BGM の ON/OFF を切り替える（localStorage に保存）。
+// 設定で効果音・BGM の ON/OFF を切り替える（localStorage に保存）。
 
 new Phaser.Game({
   type: Phaser.AUTO,

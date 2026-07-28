@@ -1,4 +1,4 @@
-// 11-split-scenes: 10 と挙動は同じ。コードをファイルごとに分けて整理する。
+// 10 と挙動は同じ。コードをファイルごとに分けて整理する。
 
 new Phaser.Game({
   type: Phaser.AUTO,
