@@ -48,4 +48,4 @@ BGM は本教材用に自作したループ曲（CC0）を `assets/bgm.wav` と�
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="main.js"}
+::checkpoint{open="scenes/game-scene.js"}

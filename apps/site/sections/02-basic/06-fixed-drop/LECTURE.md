@@ -28,7 +28,7 @@ title: X はタップ位置・Y は固定で落とす
         // 箱の内側からはみ出さないよう X を制限する
         const x = Phaser.Math.Clamp(pointer.x, box.left + radius, box.right - radius);
 
-        const ball = this.add.circle(x, dropY, radius, '#333333');
+        const ball = this.add.circle(x, dropY, radius, 0x333333);
 
         this.matter.add.gameObject(ball, {
           shape: { type: 'circle', radius: radius },

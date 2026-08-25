@@ -24,13 +24,13 @@ title: 大きさで色を変える
 
 ```js
 const COLORS = [
-  '#d7263d',
-  '#ff7096',
-  '#8e44ad',
-  '#e67e22',
-  '#2e86de',
-  '#27ae60',
-  '#f1c40f',
+  0xd7263d,
+  0xff7096,
+  0x8e44ad,
+  0xe67e22,
+  0x2e86de,
+  0x27ae60,
+  0xf1c40f,
 ];
 ```
 
@@ -84,4 +84,4 @@ const COLORS = [
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="main.js"}
+::checkpoint{open="scenes/game-scene.js"}

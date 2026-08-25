@@ -76,4 +76,4 @@ title: スコアを結果画面に表示する
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="main.js"}
+::checkpoint{open="scenes/game-scene.js"}

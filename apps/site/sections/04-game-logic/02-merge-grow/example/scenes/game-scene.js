@@ -23,16 +23,16 @@ class GameScene extends Phaser.Scene {
     this.isOver = false;
 
     const g = this.add.graphics();
-    g.fillStyle("#e74c3c", 1);
+    g.fillStyle(0xe74c3c, 1);
     g.fillRect(box.left - box.wall, box.top, box.wall, box.bottom - box.top);
 
-    g.fillStyle("#2ecc71", 1);
+    g.fillStyle(0x2ecc71, 1);
     g.fillRect(box.right, box.top, box.wall, box.bottom - box.top);
 
-    g.fillStyle("#3498db", 1);
+    g.fillStyle(0x3498db, 1);
     g.fillRect(box.left - box.wall, box.bottom, box.right - box.left + box.wall * 2, box.wall);
 
-    g.lineStyle(2, "#c0392b", 0.8);
+    g.lineStyle(2, 0xc0392b, 0.8);
     g.beginPath();
     g.moveTo(box.left, this.lineY);
     g.lineTo(box.right, this.lineY);
@@ -76,7 +76,7 @@ class GameScene extends Phaser.Scene {
   }
 
   spawnBall(x, y, radius) {
-    const ball = this.add.circle(x, y, radius, "#333333");
+    const ball = this.add.circle(x, y, radius, 0x333333);
     ball.radius = radius; // 線の判定などで使うので半径を持たせておく
     this.matter.add.gameObject(ball, {
       shape: {

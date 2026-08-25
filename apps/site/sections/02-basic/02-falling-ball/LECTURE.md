@@ -39,7 +39,7 @@ title: ボールに重力を与える
     create: function () {
       const radius = 30;
 
-      const ball = this.add.circle(200, 100, radius, '#333333');
+      const ball = this.add.circle(200, 100, radius, 0x333333);
 
       this.matter.add.gameObject(ball, {
         shape: {

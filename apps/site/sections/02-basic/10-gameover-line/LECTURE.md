@@ -41,7 +41,7 @@ title: 線を超えるとゲームオーバー
       const dropY = 100;
       const x = Phaser.Math.Clamp(pointer.x, box.left + this.radius, box.right - this.radius);
 
-      const ball = this.add.circle(x, dropY, this.radius, '#333333');
+      const ball = this.add.circle(x, dropY, this.radius, 0x333333);
       this.matter.add.gameObject(ball, {
         shape: { type: 'circle', radius: this.radius },
       });

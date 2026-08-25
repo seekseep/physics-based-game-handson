@@ -28,7 +28,7 @@ title: 箱の上に線を引く
 始点へ移動して（`moveTo`）、終点へ引く（`lineTo`）、確定する（`strokePath`）」の順です。
 
 ```js
-    g.lineStyle(2, '#c0392b', 0.8);
+    g.lineStyle(2, 0xc0392b, 0.8);
     g.beginPath();
     g.moveTo(box.left, lineY);
     g.lineTo(box.right, lineY);

@@ -22,7 +22,7 @@ title: 合体すると大きくなる
 
 ```js
   spawnBall(x, y, radius) {
-    const ball = this.add.circle(x, y, radius, '#333333');
+    const ball = this.add.circle(x, y, radius, 0x333333);
     ball.radius = radius; // 線の判定などで使うので半径を持たせておく
     this.matter.add.gameObject(ball, {
       shape: { type: 'circle', radius: radius },
@@ -86,4 +86,4 @@ X を箱に収める `Clamp` も、`this.radius` ではなく `ballRadius` を�
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="main.js"}
+::checkpoint{open="scenes/game-scene.js"}

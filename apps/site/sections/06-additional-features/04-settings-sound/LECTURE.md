@@ -92,4 +92,4 @@ title: 設定で音を切り替える
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="main.js"}
+::checkpoint{open="scenes/start-scene.js"}

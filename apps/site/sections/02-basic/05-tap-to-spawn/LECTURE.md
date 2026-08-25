@@ -22,7 +22,7 @@ title: タップした場所にボールを追加する
 ```js
       this.input.on('pointerdown', (pointer) => {
         const radius = 25;
-        const ball = this.add.circle(pointer.x, pointer.y, radius, '#333333');
+        const ball = this.add.circle(pointer.x, pointer.y, radius, 0x333333);
 
         this.matter.add.gameObject(ball, {
           shape: { type: 'circle', radius: radius },

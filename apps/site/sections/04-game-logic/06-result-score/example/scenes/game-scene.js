@@ -1,13 +1,13 @@
 // ゲーム本編
 
 const COLORS = [
-  "#d7263d",
-  "#ff7096",
-  "#8e44ad",
-  "#e67e22",
-  "#2e86de",
-  "#27ae60",
-  "#f1c40f",
+  0xd7263d,
+  0xff7096,
+  0x8e44ad,
+  0xe67e22,
+  0x2e86de,
+  0x27ae60,
+  0xf1c40f,
 ];
 
 class GameScene extends Phaser.Scene {
@@ -33,16 +33,16 @@ class GameScene extends Phaser.Scene {
     this.score = 0;
 
     const g = this.add.graphics();
-    g.fillStyle("#e74c3c", 1);
+    g.fillStyle(0xe74c3c, 1);
     g.fillRect(box.left - box.wall, box.top, box.wall, box.bottom - box.top);
 
-    g.fillStyle("#2ecc71", 1);
+    g.fillStyle(0x2ecc71, 1);
     g.fillRect(box.right, box.top, box.wall, box.bottom - box.top);
 
-    g.fillStyle("#3498db", 1);
+    g.fillStyle(0x3498db, 1);
     g.fillRect(box.left - box.wall, box.bottom, box.right - box.left + box.wall * 2, box.wall);
 
-    g.lineStyle(2, "#c0392b", 0.8);
+    g.lineStyle(2, 0xc0392b, 0.8);
     g.beginPath();
     g.moveTo(box.left, this.lineY);
     g.lineTo(box.right, this.lineY);

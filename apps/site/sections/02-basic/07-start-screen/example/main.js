@@ -41,13 +41,13 @@ class GameScene extends Phaser.Scene {
     };
 
     const g = this.add.graphics();
-    g.fillStyle("#e74c3c", 1);
+    g.fillStyle(0xe74c3c, 1);
     g.fillRect(box.left - box.wall, box.top, box.wall, box.bottom - box.top);
 
-    g.fillStyle("#2ecc71", 1);
+    g.fillStyle(0x2ecc71, 1);
     g.fillRect(box.right, box.top, box.wall, box.bottom - box.top);
 
-    g.fillStyle("#3498db", 1);
+    g.fillStyle(0x3498db, 1);
     g.fillRect(box.left - box.wall, box.bottom, box.right - box.left + box.wall * 2, box.wall);
 
     const wallH = box.bottom - box.top;
@@ -64,7 +64,7 @@ class GameScene extends Phaser.Scene {
       // 箱の内側からはみ出さないよう X を制限する
       const x = Phaser.Math.Clamp(pointer.x, box.left + radius, box.right - radius);
 
-      const ball = this.add.circle(x, dropY, radius, "#333333");
+      const ball = this.add.circle(x, dropY, radius, 0x333333);
 
       this.matter.add.gameObject(ball, {
         shape: {

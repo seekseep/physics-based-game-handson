@@ -18,13 +18,13 @@ new Phaser.Game({
       };
 
       const g = this.add.graphics();
-      g.fillStyle("#e74c3c", 1);
+      g.fillStyle(0xe74c3c, 1);
       g.fillRect(box.left - box.wall, box.top, box.wall, box.bottom - box.top);
 
-      g.fillStyle("#2ecc71", 1);
+      g.fillStyle(0x2ecc71, 1);
       g.fillRect(box.right, box.top, box.wall, box.bottom - box.top);
 
-      g.fillStyle("#3498db", 1);
+      g.fillStyle(0x3498db, 1);
       g.fillRect(box.left - box.wall, box.bottom, box.right - box.left + box.wall * 2, box.wall);
 
       const wallH = box.bottom - box.top;
@@ -35,7 +35,7 @@ new Phaser.Game({
       this.matter.add.rectangle((box.left + box.right) / 2, box.bottom + box.wall / 2, floorW, box.wall, { isStatic: true });
 
       const radius = 25;
-      const ball = this.add.circle(200, 80, radius, "#333333");
+      const ball = this.add.circle(200, 80, radius, 0x333333);
 
       this.matter.add.gameObject(ball, {
         shape: {

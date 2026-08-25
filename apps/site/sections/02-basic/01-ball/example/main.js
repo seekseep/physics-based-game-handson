@@ -5,7 +5,7 @@ new Phaser.Game({
   backgroundColor: '#fdf6e3',
   scene: {
     create: function () {
-      this.add.circle(200, 300, 30, "#333333");
+      this.add.circle(200, 300, 30, 0x333333);
     }
   },
 });

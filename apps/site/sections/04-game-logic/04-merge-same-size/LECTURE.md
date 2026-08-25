@@ -39,4 +39,4 @@ title: 同じ大きさ同士だけ合体する
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="main.js"}
+::checkpoint{open="scenes/game-scene.js"}

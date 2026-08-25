@@ -78,4 +78,4 @@ Matter は物体同士がぶつかった瞬間に `collisionstart` イベント�
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="main.js"}
+::checkpoint{open="scenes/game-scene.js"}
