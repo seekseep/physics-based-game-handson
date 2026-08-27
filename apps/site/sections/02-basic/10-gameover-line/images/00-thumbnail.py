@@ -31,4 +31,4 @@ c.connector(316, 200, 400, 200, label="超過が続くと", primary=True)
 c.emoji("274c", 430, 150, 96)
 c.text(478, 268, "ゲームオーバー", scale="heading", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/02-basic/10-gameover-line/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

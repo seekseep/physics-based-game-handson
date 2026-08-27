@@ -21,4 +21,4 @@ c.text(460, 256, "ボールが増える", scale="label", anchor="middle")
 
 c.text(320, 320, "タップのたびに1個ずつ生成", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/02-basic/05-tap-to-spawn/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

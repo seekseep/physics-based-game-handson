@@ -24,4 +24,4 @@ c.connector(382, 192, 482, 192, label="表示", primary=True)
 
 c.text(320, 314, "F12 の Console でメッセージを確認", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/01-introduction/03-browser/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

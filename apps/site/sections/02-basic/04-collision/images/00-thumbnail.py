@@ -25,4 +25,4 @@ c.emoji("26ab", 292, 86, 56)     # ⚫
 c.text(486, 270, "床で止まる", scale="label", anchor="start")
 c.text(320, 334, "isStatic の壁と床が受け止める", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/02-basic/04-collision/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

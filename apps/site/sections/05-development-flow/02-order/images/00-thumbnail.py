@@ -32,4 +32,4 @@ c.connector(500, 150, 518, 150, primary=True)
 # 注記
 c.text(320, 320, "各段の終わりで必ず動く。壊れてもその1歩の中に原因がある", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/05-development-flow/02-order/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

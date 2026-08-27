@@ -29,4 +29,4 @@ c.connector(232, 190, 360, 190, primary=True, label="流す")
 
 c.text(320, 336, "画面を抜けたら stop() で止める", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/06-additional-features/03-bgm/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

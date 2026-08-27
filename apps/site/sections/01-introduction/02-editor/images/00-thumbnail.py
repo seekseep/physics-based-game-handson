@@ -24,4 +24,4 @@ c.connector(384, 200, 496, 200, label="Live Server", primary=False)
 
 c.text(320, 322, "書いて保存すると、すぐブラウザで確認できる", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/01-introduction/02-editor/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

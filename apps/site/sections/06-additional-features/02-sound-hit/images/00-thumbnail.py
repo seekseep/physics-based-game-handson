@@ -24,4 +24,4 @@ c.connector(374, 198, 496, 198, label="play", primary=True)
 
 c.text(320, 320, "sound.play で 1 回だけ鳴らす", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/06-additional-features/02-sound-hit/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

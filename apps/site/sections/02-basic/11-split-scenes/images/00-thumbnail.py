@@ -30,4 +30,4 @@ for i, (name, color) in enumerate(files):
 # Connector from main.js to split
 c.connector(228, 200, 410, 200, label="分割", primary=True)
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/02-basic/11-split-scenes/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

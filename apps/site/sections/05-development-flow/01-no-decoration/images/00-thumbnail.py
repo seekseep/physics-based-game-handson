@@ -22,4 +22,4 @@ c.emoji("1f50a", 468, 135, 52)
 c.text(470, 235, "装飾はあと", scale="heading", anchor="middle")
 c.text(470, 262, "画像・音は数行で乗る", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/05-development-flow/01-no-decoration/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

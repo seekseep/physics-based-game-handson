@@ -19,4 +19,4 @@ c.emoji("1f353", 452, 118, 72)
 c.emoji("1f34a", 412, 190, 72)
 c.text(456, 288, "フルーツ画像", scale="label", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/06-additional-features/01-image/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

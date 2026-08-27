@@ -21,4 +21,4 @@ c.connector(210, 222, 430, 272, label="OFF", primary=False)
 
 c.text(320, 340, "localStorage に保存して次回も記憶", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/06-additional-features/04-settings-sound/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

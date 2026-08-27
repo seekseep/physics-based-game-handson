@@ -18,4 +18,4 @@ c.emoji("1f349", 486, 108, 76)
 c.emoji("274c", 462, 210, 48)
 c.text(486, 296, "違う大きさは合体しない", scale="label", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/04-game-logic/04-merge-same-size/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

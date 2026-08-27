@@ -22,4 +22,4 @@ c.connector(280, 200, 360, 200, label="押すと遷移", primary=True)
 
 c.text(320, 330, "画面(シーン)を2つに分ける", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/02-basic/07-start-screen/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

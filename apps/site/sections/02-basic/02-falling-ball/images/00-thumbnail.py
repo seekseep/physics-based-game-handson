@@ -19,4 +19,4 @@ c.text(390, 210, "gravity y=1", scale="label", anchor="start")
 c.emoji("26ab", 250, 258, 56)
 c.text(390, 286, "下へ落ちる", scale="heading", anchor="start")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/02-basic/02-falling-ball/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

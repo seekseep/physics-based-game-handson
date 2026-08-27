@@ -21,4 +21,4 @@ c.text(320, 184, "境界ライン", scale="label", anchor="middle")
 # 注記ラベル
 c.text(320, 330, "あとで「超えたら負け」の判定に使う線", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/02-basic/09-line/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

@@ -26,4 +26,4 @@ c.text(150, 240, "＝箱", scale="heading", anchor="middle")
 # 注記
 c.text(320, 338, "見た目だけ・まだ当たり判定なし（すり抜ける）", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/02-basic/03-box/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

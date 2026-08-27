@@ -31,4 +31,4 @@ c.text(508, 234, "大きく育つ", scale="label", anchor="middle")
 c.emoji("1f3ae", 470, 250, 44)  # 🎮
 c.text(320, 336, "スイカゲーム風の物理パズルを作る", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/01-introduction/01-what-we-build/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

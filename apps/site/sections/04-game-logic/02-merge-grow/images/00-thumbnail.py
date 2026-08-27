@@ -24,4 +24,4 @@ c.text(490, 262, "大", scale="heading", anchor="middle")
 
 c.text(320, 320, "同じ大きさ同士 → ひと回り大きく育つ", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/04-game-logic/02-merge-grow/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

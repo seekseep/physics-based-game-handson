@@ -32,4 +32,4 @@ c.connector(368, y, 464, y, label="終了", primary=True)
 # loop back arrow: result -> start (もう一度)
 c.connector(512, y + 138, 128, y + 138, label="もう一度", primary=False)
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/03-game-engine/03-scene-design/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

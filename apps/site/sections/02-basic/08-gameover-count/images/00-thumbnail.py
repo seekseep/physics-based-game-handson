@@ -23,4 +23,4 @@ c.text(532, 240, "ゲームオーバー", scale="label", anchor="middle")
 c.connector(176, 182, 262, 182, label="数える", primary=True)
 c.connector(378, 182, 494, 182, label="達したら", primary=True)
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/02-basic/08-gameover-count/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

@@ -20,4 +20,4 @@ c.emoji("1f522", 400, 150, 64)    # 🔢 counter
 c.text(432, 240, "0 → 1 → 2", scale="heading", anchor="middle")
 c.text(432, 300, "画面に数を表示(HUD)", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/04-game-logic/05-drop-count/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

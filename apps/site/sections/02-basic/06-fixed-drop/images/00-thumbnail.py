@@ -28,4 +28,4 @@ c.connector(340, 170, 340, 262, label="落ちる", primary=True)
 # 箱で受ける
 c.emoji("1f4e6", 316, 268, 48)
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/02-basic/06-fixed-drop/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

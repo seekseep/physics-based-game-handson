@@ -24,4 +24,4 @@ c.text(486, 245, "スコア UP", scale="heading", anchor="middle")
 
 c.text(320, 305, "大きく育てての合体ほど高得点", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/04-game-logic/07-merge-score/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

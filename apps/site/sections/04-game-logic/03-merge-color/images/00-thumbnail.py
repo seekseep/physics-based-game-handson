@@ -25,4 +25,4 @@ c.text(530, 284, "大", scale="caption", anchor="middle")
 c.connector(150, 174, 260, 174, label="大きく", primary=True)
 c.connector(360, 174, 460, 174, label="大きく", primary=True)
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/04-game-logic/03-merge-color/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

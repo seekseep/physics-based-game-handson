@@ -22,4 +22,4 @@ c.text(500, 260, "1つに合体", scale="heading", anchor="middle")
 
 c.text(320, 315, "2 → 1", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/04-game-logic/01-merge-same/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

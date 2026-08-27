@@ -28,4 +28,4 @@ c.connector(240, 215, fx - 6, 282, primary=False)
 
 c.text(320, 330, "grade 0〜2 のどれかを毎回ランダムに", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/06-additional-features/05-random-next-item/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")
