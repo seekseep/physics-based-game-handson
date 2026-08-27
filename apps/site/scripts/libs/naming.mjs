@@ -1,9 +1,11 @@
 /**
  * レクチャーのパス・配布物の命名規約を一元管理するモジュール。
  *
- *   sections/<sec>/<lec>/example  … 動くコード（配布 ZIP / プレビューの元）
- *   downloads/<sec>-<lec>.zip     … 配布 ZIP（build-downloads.mjs）
- *   preview/<sec>-<lec>/          … ライブプレビュー（build-previews.mjs）
+ *   sections/<sec>/<lec>/example        … 動くコード（配布 ZIP / プレビューの元）
+ *   sections/<sec>/<lec>/demos/<name>   … 解説用の小さなデモ（プレビューのみ。ZIP 化しない）
+ *   downloads/<sec>-<lec>.zip           … 配布 ZIP（build-downloads.mjs）
+ *   preview/<sec>-<lec>/                … ライブプレビュー（build-previews.mjs）
+ *   preview/<sec>-<lec>--<name>/        … デモのライブプレビュー（同上）
  */
 
 const LECTURE_REL_RE = /^sections\/([\w-]+)\/([\w-]+)$/;
@@ -19,9 +21,17 @@ export function exampleDirOf(lectureRel) {
   return `${lectureRel}/example`;
 }
 
-/** プレビュー配置名（`<sec>-<lec>`）。public/preview/ 配下のフォルダ名。 */
-export function previewNameOf(sec, lec) {
-  return `${sec}-${lec}`;
+/** レクチャーの解説用デモのディレクトリ（`sections/<sec>/<lec>/demos`）。 */
+export function demosDirOf(lectureRel) {
+  return `${lectureRel}/demos`;
+}
+
+/**
+ * プレビュー配置名。public/preview/ 配下のフォルダ名。
+ * demo 名を渡すとデモ用の名前（`<sec>-<lec>--<demo>`）になる。
+ */
+export function previewNameOf(sec, lec, demo) {
+  return demo ? `${sec}-${lec}--${demo}` : `${sec}-${lec}`;
 }
 
 /** 配布 ZIP のファイル名（`<sec>-<lec>.zip`）。 */
@@ -34,7 +44,7 @@ export function downloadUrlFor(base, sec, lec) {
   return `${base}/downloads/${zipBasenameFor(sec, lec)}`;
 }
 
-/** サイト上のライブプレビュー URL（`<base>/preview/<sec>-<lec>/index.html`）。 */
-export function previewUrlFor(base, sec, lec) {
-  return `${base}/preview/${previewNameOf(sec, lec)}/index.html`;
+/** サイト上のライブプレビュー URL（`<base>/preview/<sec>-<lec>[--<demo>]/index.html`）。 */
+export function previewUrlFor(base, sec, lec, demo) {
+  return `${base}/preview/${previewNameOf(sec, lec, demo)}/index.html`;
 }

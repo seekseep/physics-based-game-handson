@@ -10,6 +10,9 @@
  *
  *   ::preview               … その場で遊べるライブプレビュー（iframe）を埋め込む。
  *   ::preview{src="<sec>/<lec>"}   別レクチャーの完成例を指定できる（省略時は現在レクチャー）。
+ *   ::preview{demo="<name>"}       example/ ではなく demos/<name>/ を表示する。
+ *                                  1 レクチャーに複数置けるので、1 ページに何個でも埋め込める。
+ *   ::preview{height="220"}        iframe の高さ（px）を上書きする（既定は CSS の 600px）。
  *   ::preview[キャプション]{...}    figcaption を付けられる。
  *
  * 生成物: エディタは `::::editor{...}` コンテナ（remark-editor.mjs が <section class="editor">
@@ -83,15 +86,17 @@ async function buildEditorBlock({ exampleAbs, sec, lec, base, open }) {
 }
 
 /** ライブプレビュー（iframe）の生 HTML を作る。空行を含めない（HTML ブロックを壊さないため）。 */
-function buildPreviewBlock({ base, sec, lec, caption }) {
-  const src = previewUrlFor(base, sec, lec);
+function buildPreviewBlock({ base, sec, lec, demo, caption, height }) {
+  const src = previewUrlFor(base, sec, lec, demo);
   const cap = caption ? `<figcaption class="lecture-preview__caption">${caption}</figcaption>` : '';
+  // 高さは CSS（.lecture-preview__frame）の既定 600px を inline style で上書きする。
+  const style = /^\d+$/.test(String(height ?? '')) ? ` style="height:${height}px"` : '';
   return (
     `<figure class="lecture-preview">` +
     `<div class="lecture-preview__bar">` +
     `<button type="button" class="lecture-preview__reload" title="プレビューを再読み込み">↻ 再読み込み</button>` +
     `</div>` +
-    `<iframe class="lecture-preview__frame" src="${src}" title="ライブプレビュー" loading="lazy"></iframe>` +
+    `<iframe class="lecture-preview__frame" src="${src}" title="ライブプレビュー" loading="lazy"${style}></iframe>` +
     cap +
     `</figure>`
   );
@@ -127,7 +132,14 @@ export async function expandCheckpoints(body, { lectureAbsDir, sec, lec, base })
           tLec = parts[1];
         }
       }
-      out.push(buildPreviewBlock({ base, sec: tSec, lec: tLec, caption }));
+      out.push(buildPreviewBlock({
+        base,
+        sec: tSec,
+        lec: tLec,
+        demo: attrs.demo,
+        caption,
+        height: attrs.height,
+      }));
       continue;
     }
     out.push(line);
