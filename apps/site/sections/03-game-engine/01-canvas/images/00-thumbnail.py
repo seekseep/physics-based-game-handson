@@ -29,4 +29,4 @@ c.text(470, 236, "1 枚の絵で軽い", scale="caption", anchor="middle")
 # center comparison
 c.text(320, 200, "VS", scale="heading", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/03-game-engine/01-canvas/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")

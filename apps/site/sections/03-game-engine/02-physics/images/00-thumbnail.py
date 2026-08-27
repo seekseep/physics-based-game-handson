@@ -30,5 +30,5 @@ c.connector(378, 186, 490, 186, label="渡して描画", primary=True)
 # 下部の注記
 c.text(320, 330, "計算した数を Canvas に渡して、はじめて画面に見える", scale="caption", anchor="middle")
 
-c.save("/Users/seekseep/Development/github.com/seekseep/physics-based-game-handson/apps/site/sections/03-game-engine/02-physics/images/00-thumbnail.svg")
+c.save("00-thumbnail.svg")
 print("saved")

@@ -1,204 +1,310 @@
-"""03章 02節「物理エンジンって何をしている？」の図解 6 枚をまとめて生成する。
+"""03章 02節「物理エンジンって何をしている？」の図解 7 枚をまとめて生成する。
 
-実行: python3 build.py  → 同ディレクトリに 01〜06 の SVG を出力。
+実行: cd images && python3 build.py  → 同ディレクトリに 01〜07 の SVG を出力。
 """
 
 import sys
 import pathlib
 
 sys.path.insert(0, "/Users/seekseep/.claude/skills/genfig")
-from genfig import Canvas
+from genfig import Canvas, INK, SUBTLE, PALETTE
 
 HERE = pathlib.Path(__file__).parent
 
+APPLE = "1f34e"  # 🍎 落とすフルーツ
+HAND = "1f590"  # 🖐 手を離す
+GEAR = "2699"  # ⚙️ 物理エンジン
+
+
+def dot(c, x, y, r=6, color="red"):
+    c.raw(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{PALETTE[color]["border"]}"/>')
+
+
+def guide(c, x1, y1, x2, y2, color=SUBTLE):
+    c.raw(
+        f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{color}" '
+        f'stroke-width="2" stroke-dasharray="6 6"/>'
+    )
+
+
+def floor(c, x1, x2, y):
+    c.raw(f'<rect x="{x1}" y="{y}" width="{x2 - x1}" height="16" rx="4" fill="#8d6e63"/>')
+
 
 # ---------------------------------------------------------------------------
-# 01 まず、物理法則を思い出す（VERTICALITY / 2法則を鎖で）
+# 01 一番単純な物理エンジン（CYCLE / 2 行の繰り返し）
 # ---------------------------------------------------------------------------
 def fig01():
-    c = Canvas(720, 600)
-    c.text(360, 56, "落下に関わる 2 つの法則", scale="title")
+    c = Canvas(840, 420)
+    c.text(420, 56, "一番単純な物理エンジン", scale="title")
 
-    # ① 重力 → 下向きの速さが増える
-    c.sticky(150, 110, 420, 150, color="blue")
-    c.emoji("2b07", 190, 150, 68)                     # ⬇️ 重力（下向き）
-    c.text(295, 165, "① 重力があると", scale="heading",
-           align="left", fill="#1d4ed8")
-    c.text(295, 205, "下向きの速さが増える", scale="body", align="left")
+    c.sticky(70, 110, 300, 150, color="blue")
+    c.text(220, 160, "① 速さを更新する", scale="heading", fill="#1d4ed8")
+    c.text(220, 200, "vy = vy + 重力", scale="body", font="technical")
+    c.text(220, 232, "落ちるほど速くなる", scale="caption")
 
-    # 鎖でつなぐ縦矢印
-    c.connector(360, 265, 360, 355, label="速さが増えたぶん…",
-                primary=True)
+    c.connector(380, 185, 460, 185, primary=True)
 
-    # ② 速さ → その分だけ位置が動く
-    c.sticky(150, 360, 420, 150, color="teal")
-    c.emoji("1f4a8", 190, 400, 68)                    # 💨 速さ
-    c.text(295, 415, "② 速さがあると", scale="heading",
-           align="left", fill="#0f766e")
-    c.text(295, 455, "その分だけ位置が動く", scale="body", align="left")
+    c.sticky(470, 110, 300, 150, color="teal")
+    c.text(620, 160, "② 位置を更新する", scale="heading", fill="#0f766e")
+    c.text(620, 200, "y = y + vy", scale="body", font="technical")
+    c.text(620, 232, "速いほど大きく動く", scale="caption")
 
-    c.text(360, 560, "この 2 つを繰り返すと「落下」になる", scale="body",
-           fill="#475569")
-    c.save(HERE / "01-two-laws.svg")
+    # 戻りの矢印（繰り返し）
+    c.raw(
+        '<path d="M620 270 V 330 H 220 V 270" fill="none" stroke="#475569" '
+        'stroke-width="3.5" stroke-linecap="round" marker-end="url(#aR)"/>'
+    )
+    c.text(420, 358, "これを 1 秒間に 60 回くり返す", scale="label", fill=INK)
+    c.text(420, 392, "たった 2 行。これが物理エンジンの芯にあたる部分", scale="caption")
+
+    c.save(HERE / "01-step-loop.svg")
 
 
 # ---------------------------------------------------------------------------
-# 02 「ほんの少し先」を計算する関数 step（SOURCE-PATH-GOAL）
+# 02 問題1（出題）— 2 秒後の位置は？（VERTICALITY）
 # ---------------------------------------------------------------------------
 def fig02():
-    c = Canvas(900, 380)
-    c.text(450, 52, "step — ほんの一瞬だけ先へ進める", scale="title")
+    c = Canvas(760, 660)
+    c.sticky(40, 30, 120, 52, color="orange", rx=12)
+    c.text(100, 64, "問題 1", scale="heading", fill="#c2410c")
+    c.text(430, 64, "落としたフルーツは 2 秒後どこにいる？", scale="title")
 
-    # 入力: 今のボール
-    c.emoji("26bd", 90, 150, 76)                      # ⚽ 現在のボール
-    c.text(128, 250, "今のボール", scale="heading")
-    c.text(128, 280, "y, vy, gravity", scale="caption")
+    X = 250
+    TOP = 150
+    BOTTOM = 530
 
-    # 処理: step（六角形）
-    c.hexagon(360, 130, 180, 120, color="purple")
-    c.text(450, 180, "step", scale="title", fill="#6d28d9")
-    c.text(450, 214, "1 コマ進める", scale="caption", fill="#6d28d9")
+    c.emoji(HAND, X - 34, TOP - 92, 64)
+    c.emoji(APPLE, X - 26, TOP - 26, 52)
 
-    # 出力: 少し先のボール
-    c.emoji("26bd", 730, 150, 76)                     # ⚽ 少し先のボール
-    c.text(768, 250, "少し先のボール", scale="heading")
-    c.text(768, 280, "y と vy が更新される", scale="caption")
+    guide(c, 120, TOP, 640, TOP)
+    c.text(636, TOP - 16, "y = 0 m（手を離した位置）", scale="caption", align="right")
 
-    c.connector(180, 188, 358, 188, label="通す", primary=True)
-    c.connector(542, 188, 720, 188, label="進んだ", primary=True)
-    c.save(HERE / "02-step-function.svg")
+    c.connector(X, TOP + 46, X, BOTTOM - 20, primary=True)
+    c.text(X + 30, (TOP + BOTTOM) / 2 - 40, "重力", scale="heading", align="left", fill=INK)
+    c.text(X + 30, (TOP + BOTTOM) / 2 - 6, "9.8 m/s²", scale="body", align="left",
+           font="technical")
+    c.text(X + 30, (TOP + BOTTOM) / 2 + 26, "下向きに、ずっと加速", scale="caption",
+           align="left")
+
+    guide(c, 120, BOTTOM, 640, BOTTOM)
+    c.emoji(APPLE, X - 26, BOTTOM - 26, 52)
+    c.text(380, BOTTOM + 62, "2 秒後  y = ？ m", scale="heading", fill="#b91c1c")
+
+    c.text(380, 632, "空気の抵抗は考えない。式ひとつで答えが出る。", scale="caption")
+    c.save(HERE / "02-fall-question.svg")
 
 
 # ---------------------------------------------------------------------------
-# 03 何度も呼ぶと「落下」になる（VERTICALITY / 加速）
+# 03 問題1（正解）— y = ½gt² と 0.5 秒ごとの軌跡
 # ---------------------------------------------------------------------------
 def fig03():
-    c = Canvas(680, 680)
-    c.text(340, 52, "繰り返すほど加速する", scale="title")
+    c = Canvas(820, 660)
+    c.sticky(40, 30, 120, 52, color="green", rx=12)
+    c.text(100, 64, "正解", scale="heading", fill="#15803d")
+    c.text(470, 64, "2 秒後は 19.6 m 下", scale="title")
 
-    # y = 1, 3, 6, 10（1コマの移動量が 2, 3, 4 と増える）
-    steps = [(1, 130), (3, 232), (6, 366), (10, 532)]
-    bx = 420
-    for i, (yval, py) in enumerate(steps):
-        c.emoji("26bd", bx - 30, py - 30, 60)         # ⚽
-        c.text(bx + 70, py + 8, f"y = {yval}", scale="heading", align="left")
-        if i > 0:
-            prev = steps[i - 1][1]
-            c.text(bx - 90, (prev + py) / 2 + 6,
-                   f"+{yval - steps[i-1][0]}", scale="label",
-                   align="right", fill="#c2410c")
+    X = 170
+    TOP = 130
+    PPM = 22.0  # 1 m = 22 px
 
-    # 左側の下向き加速矢印
-    c.connector(200, 120, 200, 560, label="繰り返すほど加速",
-                primary=True, label_dy=0)
-    c.save(HERE / "03-repeat-fall.svg")
+    samples = [(0.0, 0.0), (0.5, 1.225), (1.0, 4.9), (1.5, 11.025), (2.0, 19.6)]
+
+    prev = None
+    for t, m in samples:
+        y = TOP + m * PPM
+        if prev is not None:
+            c.raw(
+                f'<line x1="{X}" y1="{prev}" x2="{X}" y2="{y}" stroke="{PALETTE["red"]["border"]}" '
+                f'stroke-width="2" opacity="0.35"/>'
+            )
+        prev = y
+        dot(c, X, y, 8 if t in (0.0, 2.0) else 6)
+        c.text(X + 24, y + 7, f"{t:.1f} 秒   {m:g} m", scale="body", align="left")
+
+    floor(c, 80, 380, TOP + 19.6 * PPM + 14)
+    c.text(230, TOP + 19.6 * PPM + 58, "0.5 秒ごとの間隔が広がる ＝ 加速している",
+           scale="caption")
+
+    # 右カラム: 計算式
+    c.sticky(450, 120, 330, 250, color="blue")
+    c.text(615, 168, "使う式", scale="heading", fill="#1d4ed8")
+    c.text(615, 216, "y = ½ × g × t²", scale="title", font="technical")
+    c.text(615, 266, "= ½ × 9.8 × 2²", scale="body", font="technical")
+    c.text(615, 300, "= 19.6 m", scale="heading", font="technical", fill="#1d4ed8")
+    c.text(615, 344, "落ちた距離", scale="caption")
+
+    c.sticky(450, 396, 330, 180, color="purple")
+    c.text(615, 444, "そのときの速さ", scale="heading", fill="#6d28d9")
+    c.text(615, 492, "v = g × t", scale="title", font="technical")
+    c.text(615, 536, "= 9.8 × 2 = 19.6 m/s", scale="body", font="technical")
+
+    c.text(615, 620, "毎コマの位置も、同じ式に t を入れるだけで出せる", scale="caption")
+    c.save(HERE / "03-fall-answer.svg")
 
 
 # ---------------------------------------------------------------------------
-# 04 エンジンはたくさん・まとめて回す（CYCLE）
+# 04 問題2（出題）— バウンドしたらどこまで戻る？
 # ---------------------------------------------------------------------------
 def fig04():
-    c = Canvas(760, 700)
-    c.text(380, 48, "エンジンは毎コマ、これを回す", scale="title")
+    c = Canvas(760, 560)
+    c.sticky(40, 30, 120, 52, color="orange", rx=12)
+    c.text(100, 64, "問題 2", scale="heading", fill="#c2410c")
+    c.text(430, 64, "床でバウンドしたら、どこまで戻る？", scale="title")
 
-    cx, cy = 380, 380
-    # 中央: 全物体・毎コマ
-    c.ellipse(cx, cy, 118, 88, color="gray")
-    c.text(cx, cy - 12, "全物体", scale="heading", fill="#475569")
-    c.text(cx, cy + 20, "毎コマ (1秒60回)", scale="caption", fill="#475569")
+    FLOOR_Y = 430
+    X = 250
 
-    # 4 ステップを上→右→下→左の順に配置
-    nodes = [
-        (380, 150, "blue",  "1f4aa", "① 力を加える", "速さを更新"),   # 💪
-        (620, 380, "teal",  "1f4cd", "② 位置を計算", "速さのぶん動く"),  # 📍
-        (380, 610, "red",   "1f4a5", "③ 衝突を検出", "押し戻す"),      # 💥
-        (140, 380, "purple", "1f501", "④ 繰り返す", "次のコマへ"),     # 🔁
-    ]
-    for x, y, col, cp, t1, t2 in nodes:
-        c.sticky(x - 120, y - 58, 240, 116, color=col)
-        c.emoji(cp, x - 96, y - 30, 56)
-        tcol = {"blue": "#1d4ed8", "teal": "#0f766e",
-                "red": "#b91c1c", "purple": "#6d28d9"}[col]
-        c.text(x + 22, y - 6, t1, scale="label", align="left", fill=tcol)
-        c.text(x + 22, y + 24, t2, scale="caption", align="left")
+    floor(c, 90, 640, FLOOR_Y)
+    c.emoji(APPLE, X - 26, FLOOR_Y - 78, 52)
 
-    # 時計回りの循環矢印
-    c.connector(500, 210, 560, 300, primary=True, curve=-30)
-    c.connector(560, 470, 500, 555, primary=True, curve=-30)
-    c.connector(255, 555, 200, 470, primary=True, curve=-30)
-    c.connector(200, 300, 255, 210, primary=True, curve=-30)
-    c.save(HERE / "04-engine-loop.svg")
+    c.connector(X, FLOOR_Y - 140, X, FLOOR_Y - 92, primary=True)
+    c.text(X - 30, FLOOR_Y - 112, "ぶつかる直前の速さ", scale="body", align="right")
+    c.text(X - 30, FLOOR_Y - 80, "19.6 m/s", scale="body", align="right",
+           font="technical")
+
+    # 跳ね返り（？）
+    c.raw(
+        f'<line x1="360" y1="{FLOOR_Y - 6}" x2="360" y2="200" stroke="{PALETTE["red"]["border"]}" '
+        f'stroke-width="3.5" stroke-dasharray="8 7" marker-end="url(#aR)"/>'
+    )
+    c.text(396, 250, "どこまで上がる？", scale="heading", align="left", fill="#b91c1c")
+    c.text(396, 284, "高さ = ？ m", scale="body", align="left", font="technical")
+
+    c.sticky(70, 126, 250, 110, color="yellow")
+    c.text(195, 172, "反発係数 0.5", scale="heading", fill="#b45309")
+    c.text(195, 208, "＝ 速さが半分になって戻る", scale="caption")
+
+    c.text(380, 520, "「ぶつかったあと」も、式が分かれば手で計算できる", scale="caption")
+    c.save(HERE / "04-bounce-question.svg")
 
 
 # ---------------------------------------------------------------------------
-# 05 物理エンジンだけでは何も見えない（SOURCE-PATH-GOAL / LINK）
+# 05 問題2（正解）— 落下からバウンドまでの軌跡（時間 × 高さ）
 # ---------------------------------------------------------------------------
 def fig05():
-    c = Canvas(940, 420)
-    c.text(470, 52, "物理エンジン + Canvas で初めて見える", scale="title")
+    c = Canvas(880, 600)
+    c.sticky(40, 30, 120, 52, color="green", rx=12)
+    c.text(100, 64, "正解", scale="heading", fill="#15803d")
+    c.text(500, 64, "9.8 m/s で跳ね返り、4.9 m まで戻る", scale="title")
 
-    # 物理エンジン: 数を計算
-    c.sticky(60, 130, 220, 150, color="blue")
-    c.emoji("1f522", 130, 158, 60)                    # 🔢
-    c.text(170, 245, "物理エンジン", scale="heading", fill="#1d4ed8")
-    c.text(170, 273, "位置を計算する", scale="caption")
+    LEFT, RIGHT = 170, 810
+    BASE, TOP = 470, 150
+    SEC = (RIGHT - LEFT) / 4.0  # 1 秒
+    PPM = (BASE - TOP) / 19.6  # 1 m
 
-    # Canvas: 絵を描く
-    c.sticky(360, 130, 220, 150, color="green")
-    c.emoji("1f3a8", 430, 158, 60)                    # 🎨
-    c.text(470, 245, "Canvas", scale="heading", fill="#15803d")
-    c.text(470, 273, "位置に絵を描く", scale="caption")
+    def px(t, h):
+        return LEFT + t * SEC, BASE - h * PPM
 
-    # 画面: 見える
-    c.emoji("1f5a5", 720, 150, 76)                    # 🖥️
-    c.text(758, 250, "画面に見える", scale="heading")
-    c.text(758, 280, "プレイヤーが見る", scale="caption")
+    # 目盛り
+    for t in range(5):
+        x = LEFT + t * SEC
+        guide(c, x, TOP - 20, x, BASE, color="#cbd5e1")
+        c.text(x, BASE + 40, f"{t} 秒", scale="caption")
+    for h, lab in ((19.6, "19.6 m"), (4.9, "4.9 m")):
+        _, y = px(0, h)
+        guide(c, LEFT - 10, y, RIGHT, y, color="#cbd5e1")
+        c.text(LEFT - 20, y + 6, lab, scale="caption", align="right")
 
-    c.connector(280, 205, 358, 205, label="位置を渡す", primary=True)
-    c.connector(580, 205, 700, 205, label="描き直す", primary=True)
+    floor(c, LEFT - 20, RIGHT, BASE)
 
-    c.text(170, 340, "数だけでは画面に何も映らない", scale="caption",
-           fill="#b91c1c")
-    c.save(HERE / "05-physics-plus-canvas.svg")
+    # 軌跡（落下 → バウンド）
+    pts = []
+    for i in range(0, 41):
+        t = i / 10
+        h = 19.6 - 4.9 * t * t if t <= 2 else 9.8 * (t - 2) - 4.9 * (t - 2) ** 2
+        pts.append(px(t, max(h, 0)))
+    d = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    c.raw(
+        f'<polyline points="{d}" fill="none" stroke="{PALETTE["red"]["border"]}" '
+        f'stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'
+    )
+
+    for t, h in ((0.0, 19.6), (2.0, 0.0), (3.0, 4.9), (4.0, 0.0)):
+        x, y = px(t, h)
+        dot(c, x, y, 8)
+
+    x, y = px(0, 19.6)
+    c.emoji(APPLE, x - 22, y - 52, 44)
+    c.text(x + 30, y - 12, "手を離す", scale="body", align="left")
+
+    x, y = px(2, 0)
+    c.text(x, y + 78, "床にぶつかる（19.6 m/s）", scale="body")
+
+    x, y = px(3, 4.9)
+    c.text(x + 20, y - 18, "最高点 4.9 m", scale="heading", align="left", fill="#15803d")
+
+    c.sticky(590, 168, 260, 96, color="blue", rx=12)
+    c.text(720, 206, "跳ね返り 19.6 × 0.5 = 9.8 m/s", scale="caption")
+    c.text(720, 240, "高さ = v² ÷ (2g) = 4.9 m", scale="caption")
+
+    c.save(HERE / "05-bounce-answer.svg")
 
 
 # ---------------------------------------------------------------------------
-# 06 衝突は「押し戻し」だけでなく「きっかけ」にもなる（FORCE / SPLITTING）
+# 06 物理エンジンは数を返すだけ（何も描かない）
 # ---------------------------------------------------------------------------
 def fig06():
-    c = Canvas(920, 480)
-    c.text(460, 52, "衝突は「押し戻し」と「きっかけ」の 2 役", scale="title")
+    c = Canvas(860, 460)
+    c.text(430, 56, "物理エンジンは「数」しか返さない", scale="title")
 
-    # 2つのボールが衝突
-    c.emoji("26bd", 70, 190, 66)                      # ⚽
-    c.emoji("1f4a5", 150, 195, 60)                    # 💥
-    c.emoji("26bd", 210, 190, 66)                     # ⚽
-    c.text(165, 300, "衝突", scale="heading")
+    c.sticky(60, 120, 280, 220, color="purple")
+    c.emoji(GEAR, 160, 160, 72)
+    c.text(200, 274, "物理エンジン", scale="heading", fill="#6d28d9")
+    c.text(200, 308, "Matter.js", scale="caption", font="technical")
 
-    # collisionstart イベント
-    c.diamond(360, 150, 200, 150, color="orange")
-    c.text(460, 218, "collisionstart", scale="label", fill="#c2410c")
-    c.text(460, 246, "イベント発火", scale="caption", fill="#c2410c")
+    c.connector(350, 230, 440, 230, label="計算結果", primary=True)
 
-    c.connector(290, 225, 358, 225, primary=True)
+    c.sticky(450, 120, 350, 220, color="gray")
+    c.text(625, 166, "x = 130.0  y = 392.4", scale="body", font="technical")
+    c.text(625, 200, "vx = 0.0   vy = 19.6", scale="body", font="technical")
+    c.text(625, 234, "angle = 0.0", scale="body", font="technical")
+    c.text(625, 290, "位置・速さ・角度の数値だけ", scale="caption")
 
-    # 役割1: 押し戻し
-    c.sticky(650, 110, 240, 120, color="blue")
-    c.emoji("1f9f1", 680, 135, 52)                    # 🧱 押し戻し（重ならない）
-    c.text(775, 158, "押し戻し", scale="heading", align="left", fill="#1d4ed8")
-    c.text(775, 192, "重ならないようにする", scale="caption", align="left")
+    c.sticky(300, 372, 260, 62, color="red", rx=12)
+    c.text(430, 410, "画面には何も映らない", scale="heading", fill="#b91c1c")
 
-    # 役割2: きっかけ（合体ルール）
-    c.sticky(650, 260, 240, 120, color="green")
-    c.emoji("2728", 680, 285, 52)                     # ✨ きっかけ
-    c.text(775, 308, "きっかけ", scale="heading", align="left", fill="#15803d")
-    c.text(775, 342, "合体などの自分ルール", scale="caption", align="left")
-
-    c.connector(560, 200, 648, 168, label="役割A", primary=True, label_dy=-16)
-    c.connector(560, 250, 648, 320, label="役割B", primary=True, label_dy=16)
-    c.save(HERE / "06-collision-trigger.svg")
+    c.save(HERE / "06-numbers-only.svg")
 
 
-for fn in (fig01, fig02, fig03, fig04, fig05, fig06):
-    fn()
-print("done")
+# ---------------------------------------------------------------------------
+# 07 物理 ＋ Canvas ＝ 画面に見える（SOURCE-PATH-GOAL）
+# ---------------------------------------------------------------------------
+def fig07():
+    c = Canvas(940, 420)
+    c.text(470, 56, "物理エンジン ＋ Canvas ＝ 動いて見える", scale="title")
+
+    c.sticky(50, 120, 250, 170, color="purple")
+    c.emoji(GEAR, 140, 152, 56)
+    c.text(175, 240, "物理エンジン", scale="heading", fill="#6d28d9")
+    c.text(175, 272, "位置を計算する", scale="caption")
+
+    c.connector(310, 205, 380, 205, label="x, y", primary=True)
+
+    c.sticky(390, 120, 250, 170, color="teal")
+    c.text(515, 176, "Canvas", scale="title", fill="#0f766e")
+    c.text(515, 220, "その位置に", scale="body")
+    c.text(515, 252, "絵を描き直す", scale="body")
+
+    c.connector(650, 205, 720, 205, primary=True)
+
+    c.sticky(730, 120, 160, 170, color="green")
+    c.text(810, 190, "画面", scale="title", fill="#15803d")
+    c.text(810, 234, "動いて見える", scale="caption")
+
+    c.text(470, 344, "この橋渡しを毎コマ自動でやってくれるのが Phaser", scale="heading",
+           fill=INK)
+    c.text(470, 384, "だから座標計算も描き直しも、自分では書かなくていい", scale="caption")
+
+    c.save(HERE / "07-physics-plus-canvas.svg")
+
+
+if __name__ == "__main__":
+    fig01()
+    fig02()
+    fig03()
+    fig04()
+    fig05()
+    fig06()
+    fig07()
+    print("done")
