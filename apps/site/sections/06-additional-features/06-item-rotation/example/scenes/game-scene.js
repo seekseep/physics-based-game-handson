@@ -3,8 +3,8 @@
 // twemoji のコードポイント名（段階が上がるほど後ろのフルーツ）
 const FRUITS = ['1f352', '1f353', '1f347', '1f34a', '1f34e', '1f350', '1f349'];
 
-// フルーツを回す速さ。正の値で時計回り。0.02 で約5秒に1回転
-const SPIN = 0.02;
+// フルーツを回す速さ。正の値で時計回り。0.004 で約26秒に1回転
+const SPIN = 0.004;
 
 class GameScene extends Phaser.Scene {
   constructor() {
