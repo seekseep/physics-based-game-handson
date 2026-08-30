@@ -9,7 +9,10 @@ title: 効果音を鳴らす
 
 落とした瞬間と、合体した瞬間に**効果音**を鳴らします。音が付くと操作の手応えが大きく変わります。
 
-効果音は Kenney の Interface Sounds（CC0）を `assets/` に同梱しています（`drop.wav` / `merge.wav`）。
+効果音は Kenney の Interface Sounds（CC0）です（`drop.wav` / `merge.wav`）。下のボタンから
+ダウンロードして、解凍してできた `assets/` を `game/` の中に置いてください。
+
+::assets[効果音つきの素材をダウンロード]
 
 > **今回さわる `game/`:** `scenes/game-scene.js` を書き換え / `assets/`（効果音）を追加
 

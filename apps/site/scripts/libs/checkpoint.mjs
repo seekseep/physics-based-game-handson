@@ -8,6 +8,11 @@
  *                             左にファイル一覧、右にコード。加えて ZIP ダウンロードボタン。
  *                             対象は現在レクチャーの example/ 配下のコードファイル。
  *
+ *   ::assets                … 画像・音などの素材だけを配った ZIP のダウンロードボタンを置く。
+ *                             対象は現在レクチャーの example/assets/（build-downloads.mjs が
+ *                             `<sec>-<lec>-assets.zip` として出力する）。
+ *   ::assets[ラベル]         … ボタンの文言を上書きできる（既定は「素材をダウンロード」）。
+ *
  *   ::preview               … その場で遊べるライブプレビュー（iframe）を埋め込む。
  *   ::preview{src="<sec>/<lec>"}   別レクチャーの完成例を指定できる（省略時は現在レクチャー）。
  *   ::preview{demo="<name>"}       example/ ではなく demos/<name>/ を表示する。
@@ -23,10 +28,11 @@ import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { walkFiles } from './fs-walk.mjs';
-import { downloadUrlFor, previewUrlFor } from './naming.mjs';
+import { assetsDownloadUrlFor, downloadUrlFor, previewUrlFor } from './naming.mjs';
 
 const CHECKPOINT_RE = /^::checkpoint(?:\[([^\]]*)\])?(?:\{([^}]*)\})?\s*$/;
 const PREVIEW_RE = /^::preview(?:\[([^\]]*)\])?(?:\{([^}]*)\})?\s*$/;
+const ASSETS_RE = /^::assets(?:\[([^\]]*)\])?(?:\{([^}]*)\})?\s*$/;
 
 const IGNORE_DIRS = new Set(['node_modules', '.git']);
 const IGNORE_NAMES = new Set(['.DS_Store']);
@@ -85,6 +91,35 @@ async function buildEditorBlock({ exampleAbs, sec, lec, base, open }) {
   return out.join('\n');
 }
 
+/**
+ * 素材 ZIP のダウンロードボタンの生 HTML を作る。空行を含めない（HTML ブロックを壊さないため）。
+ * 何が入っているかが分かるよう、ファイル名も並べる。assets/ が無いレクチャーでは null。
+ */
+async function buildAssetsBlock({ exampleAbs, sec, lec, base, label }) {
+  const assetsAbs = path.join(exampleAbs, 'assets');
+  let files;
+  try {
+    files = await walkFiles(assetsAbs, { ignoreDirs: IGNORE_DIRS, ignoreNames: IGNORE_NAMES });
+  } catch (e) {
+    if (e.code === 'ENOENT') return null;
+    throw e;
+  }
+  if (files.length === 0) return null;
+
+  const url = assetsDownloadUrlFor(base, sec, lec);
+  const list = files.sort().map((rel) => `<code>${rel}</code>`).join('、');
+  return (
+    `<div class="assets-download">` +
+    `<a class="download-button" href="${url}" download>` +
+    `<span class="download-button__icon" aria-hidden="true"></span>` +
+    `<span class="download-button__label">${label || '素材をダウンロード'}</span>` +
+    `</a>` +
+    `<p class="assets-download__files">中身（${files.length} ファイル）: ${list}` +
+    `<br />解凍してできる <code>assets/</code> を <code>game/</code> の中に置いてください。</p>` +
+    `</div>`
+  );
+}
+
 /** ライブプレビュー（iframe）の生 HTML を作る。空行を含めない（HTML ブロックを壊さないため）。 */
 function buildPreviewBlock({ base, sec, lec, demo, caption, height }) {
   const src = previewUrlFor(base, sec, lec, demo);
@@ -117,6 +152,17 @@ export async function expandCheckpoints(body, { lectureAbsDir, sec, lec, base })
     if (cp) {
       const cpAttrs = parseAttrs(cp[2]);
       out.push(await buildEditorBlock({ exampleAbs, sec, lec, base, open: cpAttrs.open }));
+      continue;
+    }
+    const as = line.match(ASSETS_RE);
+    if (as) {
+      const label = as[1] ? as[1].trim() : '';
+      const block = await buildAssetsBlock({ exampleAbs, sec, lec, base, label });
+      if (block) {
+        out.push(block);
+        continue;
+      }
+      console.warn(`[checkpoint] ::assets but no example/assets in sections/${sec}/${lec} (skipped)`);
       continue;
     }
     const pv = line.match(PREVIEW_RE);

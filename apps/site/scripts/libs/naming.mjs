@@ -4,6 +4,7 @@
  *   sections/<sec>/<lec>/example        … 動くコード（配布 ZIP / プレビューの元）
  *   sections/<sec>/<lec>/demos/<name>   … 解説用の小さなデモ（プレビューのみ。ZIP 化しない）
  *   downloads/<sec>-<lec>.zip           … 配布 ZIP（build-downloads.mjs）
+ *   downloads/<sec>-<lec>-assets.zip    … 素材だけの ZIP（example/assets/ がある節のみ）
  *   preview/<sec>-<lec>/                … ライブプレビュー（build-previews.mjs）
  *   preview/<sec>-<lec>--<name>/        … デモのライブプレビュー（同上）
  */
@@ -42,6 +43,16 @@ export function zipBasenameFor(sec, lec) {
 /** サイト上の配布 ZIP への URL（`<base>/downloads/<sec>-<lec>.zip`）。 */
 export function downloadUrlFor(base, sec, lec) {
   return `${base}/downloads/${zipBasenameFor(sec, lec)}`;
+}
+
+/** 素材だけの ZIP のファイル名（`<sec>-<lec>-assets.zip`）。 */
+export function assetsZipBasenameFor(sec, lec) {
+  return `${sec}-${lec}-assets.zip`;
+}
+
+/** サイト上の素材 ZIP への URL（`<base>/downloads/<sec>-<lec>-assets.zip`）。 */
+export function assetsDownloadUrlFor(base, sec, lec) {
+  return `${base}/downloads/${assetsZipBasenameFor(sec, lec)}`;
 }
 
 /** サイト上のライブプレビュー URL（`<base>/preview/<sec>-<lec>[--<demo>]/index.html`）。 */
