@@ -56,6 +56,12 @@ game/
 - `scenes/game-scene.js` … `class GameScene extends Phaser.Scene { ... }`（`create` と `update`）
 - `scenes/gameover-scene.js` … `class GameOverScene extends Phaser.Scene { ... }`
 
+::diff{file="example/scenes/start-scene.js"}
+
+::diff{file="example/scenes/game-scene.js"}
+
+::diff{file="example/scenes/gameover-scene.js"}
+
 `main.js` は起動だけになります。
 
 ::diff{file="example/main.js"}
