@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * 各レクチャーの「動くコード」（`<lec>/example/`）を public/preview/<sec>-<lec>/ に
- * コピーする。`::checkpoint` / `::preview` が読み込むライブプレビューの実体はここに置かれる。
+ * コピーする。`::codeview` / `::preview` が読み込むライブプレビューの実体はここに置かれる。
  *
  * 対象: sections/<sec>/<lec>/example/index.html を持つレクチャー（ブラウザで動く静的サンプル）。
  * コピー元は example/ 配下すべて（index.html / main.js / scenes/ / assets/ …）。

@@ -1,5 +1,9 @@
-# site/ だけで閉じた pnpm のワークスペース（リポジトリルートには package.json を置かない）。
-# esbuild・sharp は postinstall でネイティブのバイナリを配置するため、ビルドスクリプトの実行を許可する。
+# esbuild は postinstall でプラットフォーム用バイナリを配置するため、
+# ビルドスクリプトの実行を許可する（pnpm は既定でブロックし、ブロックされたままだと
+# `pnpm run build` が依存チェックの段階で exit 1 になる）。
+#
+# pnpm 11 の書式。`onlyBuiltDependencies`（pnpm 10 の書式）は読まれない。
 allowBuilds:
   esbuild: true
+  # sharp も install のスクリプトを持つ。許可しないと pnpm install が ERR_PNPM_IGNORED_BUILDS で止まる。
   sharp: true
