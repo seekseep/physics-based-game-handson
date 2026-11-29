@@ -49,9 +49,9 @@ handson-builder スキルの骨格（`sections/` ＋ Starlight の `site/`）を
 
 書き方の一覧は handson-builder の `references/conventions.md`。よく使うもの:
 
-- コードの変更は `::diff{file="src/main.js"}` で示す。前の節の同じファイルとの差分を実ファイルから生成する
+- コードの変更は `::diff{file="example/main.js"}` で示す。前の節の同じファイルとの差分を実ファイルから生成する
   （`site/scripts/libs/project-diff.mjs`）。新規ファイルは全行 `+`。本文にコードを手で二重に書かない
-  - `::diff` は先頭に「`src/main.js` を変更する」の見出しを自動で付ける（前の節に無ければ「作成する」、
+  - `::diff` は先頭に「`main.js` を変更する」の見出しを自動で付ける（前の節に無ければ「作成する」、
     消したなら「削除する」）。本文に見出しと重なる文は書かない
   - 本文のコマンドが作ったファイルに手で書き足すときは、コマンドの直後のファイルを節の `generated/<file>` に置き、
     `base="generated"` で比べる。コマンドの結果を見せるだけなら `by="command"`

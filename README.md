@@ -34,7 +34,7 @@ Phaser 本体は CDN（cdnjs）から読み込みます。
 
 - **教材**: [`sections/`](./sections/README.md) — 章・節ごとの本文（`LECTURE.md`）と、その節の完成コード（`example/`）。
 - **教材サイト**: [`site/`](./site/) — Astro + Starlight 製。`README.md` と `sections/` から静的サイトを生成します。
-- **完成コード一覧**: [`assets/examples/`](./assets/examples/) — 各段階の完成コードだけを並べた素の一覧（教材の元ネタ）。
+- **完成コード一覧**: [`assets/examples/`](https://github.com/seekseep/physics-based-game-handson/tree/main/assets/examples) — 各段階の完成コードだけを並べた素の一覧（教材の元ネタ）。
 
 ## 開発
 
@@ -44,7 +44,7 @@ pnpm install
 pnpm run dev
 ```
 
-`pnpm run build` で `site/dist/` に静的サイトを出力します。`main` への push で GitHub Actions（[.github/workflows/deploy-docs.yml](./.github/workflows/deploy-docs.yml)）が GitHub Pages にデプロイします。
+`pnpm run build` で `site/dist/` に静的サイトを出力します。`main` への push で GitHub Actions（[.github/workflows/deploy-docs.yml](https://github.com/seekseep/physics-based-game-handson/blob/main/.github/workflows/deploy-docs.yml)）が GitHub Pages にデプロイします。
 
 ## 公開先
 

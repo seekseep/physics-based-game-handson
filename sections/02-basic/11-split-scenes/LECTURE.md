@@ -56,6 +56,12 @@ game/
 - `scenes/game-scene.js` … `class GameScene extends Phaser.Scene { ... }`（`create` と `update`）
 - `scenes/gameover-scene.js` … `class GameOverScene extends Phaser.Scene { ... }`
 
+::diff{file="example/scenes/start-scene.js"}
+
+::diff{file="example/scenes/game-scene.js"}
+
+::diff{file="example/scenes/gameover-scene.js"}
+
 `main.js` は起動だけになります。
 
 ::diff{file="example/main.js"}
@@ -65,7 +71,7 @@ game/
 見た目も操作も 10 とまったく同じです。動きが変わっていないのに、ファイルが役割ごとに分かれて
 読みやすくなりました。これで基本編は完了です。
 
-> ここで一度、[03. 解説1 — ゲームの仕組み](../../03-game-engine/) を読むと、ここまで書いてきた
+> ここで一度、[03. 解説1 — ゲームの仕組み](../../03-game-engine/01-canvas/LECTURE.md) を読むと、ここまで書いてきた
 > 物理・Canvas・シーンの理解が固まります。
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]

@@ -23,7 +23,7 @@ title: 10個落とすとゲームオーバー
 
 ## 落とした数を数える
 
-`GameScene` に「落とした数」を持たせます。`create()` の先頭で上限と初期値を用意します。
+`GameScene` に「落とした数」を持たせます。`create()` の `box` のすぐ後で上限と初期値を用意します。
 
 ::diff{file="example/main.js"}
 
