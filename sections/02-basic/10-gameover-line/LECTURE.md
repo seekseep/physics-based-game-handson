@@ -12,17 +12,18 @@ title: 線を超えるとゲームオーバー
 
 > **今回さわる `game/`:** `main.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 落とした数のかわりに、ボールの一覧を持つ
 
 判定には「今ある全ボールの位置」を見たいので、`create()` の状態を作り直します。
 `dropCount` / `maxDrops` は使わなくなり、代わりに次を持たせます。
 
-```js
-    this.radius = 25;
-    this.lineY = 190;
-    this.balls = [];
-    this.isOver = false;
-```
+::diff{file="example/main.js"}
 
 - `this.balls` … 落としたボールをためておく配列（判定でひとつずつ見ます）。
 - `this.isOver` … すでにゲームオーバーになったか。二重に遷移しないための旗。
@@ -34,22 +35,6 @@ title: 線を超えるとゲームオーバー
 
 落とすたびに、作ったボールを一覧に加えます。ゲームオーバー後は落とせないようにもします。
 
-```js
-    this.input.on('pointerdown', (pointer) => {
-      if (this.isOver) return;
-
-      const dropY = 100;
-      const x = Phaser.Math.Clamp(pointer.x, box.left + this.radius, box.right - this.radius);
-
-      const ball = this.add.circle(x, dropY, this.radius, 0x333333);
-      this.matter.add.gameObject(ball, {
-        shape: { type: 'circle', radius: this.radius },
-      });
-
-      this.balls.push(ball);
-    });
-```
-
 ## 毎フレーム、線を超えていないか調べる
 
 `update(time, delta)` はシーンが動いている間、毎フレーム自動で呼ばれます（`delta` は前フレームからの
@@ -58,29 +43,6 @@ title: 線を超えるとゲームオーバー
 素朴に「線を超えたら即ゲームオーバー」にすると、落下中に一瞬跨いだだけで負けになってしまいます。
 そこで **「ほぼ止まっている（`speed < 1`）ボールが、線を超えた状態を一定時間（1 秒）続けたら」** 
 だけを負けと判定します。
-
-```js
-  update(time, delta) {
-    if (this.isOver) return;
-
-    // 落下中は速いので、止まって線を超え続けたときだけゲームオーバー（誤検出を防ぐ）
-    for (const ball of this.balls) {
-      if (!ball.body) continue;
-      const isSlow = ball.body.speed < 1;
-      const top = ball.y - this.radius;
-      if (!isSlow || top >= this.lineY) {
-        ball.overLineTime = 0;
-        continue;
-      }
-      ball.overLineTime = (ball.overLineTime ?? 0) + delta;
-      if (ball.overLineTime > 1000) {
-        this.isOver = true;
-        this.scene.start('GameOver');
-        return;
-      }
-    }
-  }
-```
 
 読み方:
 
@@ -102,4 +64,10 @@ title: 線を超えるとゲームオーバー
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

@@ -15,32 +15,21 @@ title: 合体すると大きくなる
 
 > **今回さわる `game/`:** `scenes/game-scene.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## ボール生成をメソッドにまとめる
 
 `create()` の中に直接書いていた「円を作って物理ボディにする」を、`spawnBall(x, y, radius)` に
 まとめます。半径は判定でも使うので、ボール自身に `radius` を持たせておきます。
 
-```js
-  spawnBall(x, y, radius) {
-    const ball = this.add.circle(x, y, radius, 0x333333);
-    ball.radius = radius; // 線の判定などで使うので半径を持たせておく
-    this.matter.add.gameObject(ball, {
-      shape: { type: 'circle', radius: radius },
-    });
-    return ball;
-  }
-```
+::diff{file="example/scenes/game-scene.js"}
 
 `create()` の落とす処理は、このメソッドを呼ぶだけになります。半径の基準値 `ballRadius`（20）と
 合体で足す量 `grow`（10）も用意します。
-
-```js
-    const ballRadius = 20;
-    const grow = 10;
-    // ...
-    const ball = this.spawnBall(x, dropY, ballRadius);
-    this.balls.push(ball);
-```
 
 X を箱に収める `Clamp` も、`this.radius` ではなく `ballRadius` を使うように直します。
 
@@ -50,31 +39,11 @@ X を箱に収める `Clamp` も、`this.radius` ではなく `ballRadius` を�
 `create()` の状態に `this.pendingMerge = []` を足し、衝突処理で **両方**を消す予定にしつつ、
 合体後のボールの情報を積みます。
 
-```js
-        this.pendingRemoval.add(ballA);
-        this.pendingRemoval.add(ballB);
-        this.pendingMerge.push({
-          x: (ballA.x + ballB.x) / 2,
-          y: (ballA.y + ballB.y) / 2,
-          radius: ballA.radius + grow,
-        });
-```
-
 中間の位置に、`radius + grow` の大きさで作る、という予定です。
 
 ## 予定どおり新しいボールを作る
 
 `update()` で、消す処理のあとに合体予定を処理します。
-
-```js
-    if (this.pendingMerge.length > 0) {
-      for (const m of this.pendingMerge) {
-        const ball = this.spawnBall(m.x, m.y, m.radius);
-        this.balls.push(ball);
-      }
-      this.pendingMerge.length = 0;
-    }
-```
 
 ゲームオーバー判定の `top` も、固定の `this.radius` ではなく、ボールごとの `ball.radius` を
 使うように直します（`const top = ball.y - ball.radius;`）。
@@ -86,4 +55,10 @@ X を箱に収める `Clamp` も、`this.radius` ではなく `ballRadius` を�
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="scenes/game-scene.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

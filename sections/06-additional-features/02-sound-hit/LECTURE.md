@@ -16,14 +16,17 @@ title: 効果音を鳴らす
 
 > **今回さわる `game/`:** `scenes/game-scene.js` を書き換え / `assets/`（効果音）を追加
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 音を読み込む
 
 画像と同じく、音も `preload()` で先に読み込みます。
 
-```js
-    this.load.audio('merge', 'assets/merge.wav');
-    this.load.audio('drop', 'assets/drop.wav');
-```
+::diff{file="example/scenes/game-scene.js"}
 
 `this.load.audio(キー, パス)` で読み込み、`merge` / `drop` のキーで呼び出せるようにします。
 
@@ -31,17 +34,9 @@ title: 効果音を鳴らす
 
 落とす処理の最後（ボールを一覧に加えたあと）で、落下音を鳴らします。
 
-```js
-      this.sound.play('drop');
-```
-
 ## 合体するときに鳴らす
 
 合体処理（`collisionstart` で合体が成立したところ）で、合体音を鳴らします。
-
-```js
-        this.sound.play('merge');
-```
 
 `this.sound.play(キー)` は、読み込んでおいた音を 1 回鳴らすだけの命令です。
 
@@ -55,4 +50,10 @@ title: 効果音を鳴らす
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="scenes/game-scene.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

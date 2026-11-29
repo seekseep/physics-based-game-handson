@@ -12,6 +12,12 @@ title: フルーツ画像で描く
 
 > **今回さわる `game/`:** `scenes/game-scene.js` を書き換え / `assets/`（フルーツ画像）を追加
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 画像は twemoji（絵文字の画像版）のフルーツ 7 種を、`game/assets/` に置きます（ファイル名は
 絵文字のコードポイント、例 `1f352.png`）。ここまで育ててきた `game/` に `assets/` フォルダが
 加わって、全体はこうなります。
@@ -28,7 +34,7 @@ game/
 ```
 
 画像は下のボタンからダウンロードできます。解凍してできた `assets/` を `game/` の中に置いて
-ください（このステップの完成例 ZIP にも同梱してあります）。
+ください（ページの最後の「この節を終えたときのファイル」の ZIP にも入っています）。
 
 ::assets[フルーツ画像をダウンロード]
 
@@ -37,10 +43,7 @@ game/
 `scenes/game-scene.js` の先頭で、これまでの色の表 `COLORS` を、フルーツ名の表 `FRUITS` に
 置き換えます。段階が上がるほど後ろのフルーツになります。
 
-```js
-// twemoji のコードポイント名（段階が上がるほど後ろのフルーツ）
-const FRUITS = ['1f352', '1f353', '1f347', '1f34a', '1f34e', '1f350', '1f349'];
-```
+::diff{file="example/scenes/game-scene.js"}
 
 ## 画像を先に読み込む
 
@@ -48,25 +51,12 @@ const FRUITS = ['1f352', '1f353', '1f347', '1f34a', '1f34e', '1f350', '1f349'];
 入り口」があり、`create()` の前に自動で呼ばれます。ここで全フルーツ画像を読み込み、
 `fruit0`〜`fruit6` という**キー（あだ名）**を付けます。
 
-```js
-  preload() {
-    FRUITS.forEach((cp, i) => this.load.image('fruit' + i, 'assets/' + cp + '.png'));
-  }
-```
-
 `this.load.image(キー, パス)` … その画像を後で `キー` で呼び出せるようにします。
 
 ## 円のかわりに画像を置く
 
 `spawnBall` の中を、色付きの円から画像に変えます。画像は元のサイズで表示されるので、
 `setDisplaySize` で狙った直径（`radius * 2`）に合わせます。
-
-```js
-    const key = 'fruit' + Phaser.Math.Clamp(grade, 0, FRUITS.length - 1);
-
-    const ball = this.add.image(x, y, key);
-    ball.setDisplaySize(radius * 2, radius * 2);
-```
 
 `this.add.circle(...)` を `this.add.image(x, y, キー)` に変えただけで、あとの物理ボディ化
 （`this.matter.add.gameObject`）はそのまま使えます。見た目が円から画像になっても、当たり判定は
@@ -82,4 +72,10 @@ const FRUITS = ['1f352', '1f353', '1f347', '1f34a', '1f34e', '1f350', '1f349'];
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="scenes/game-scene.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

@@ -13,6 +13,12 @@ title: X はタップ位置・Y は固定で落とす
 
 > **今回さわる `game/`:** `main.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 落とす高さを固定し、X を箱の内側に収める
 
 `pointerdown` の中を書き換えます。変更点は 2 つです。
@@ -20,21 +26,7 @@ title: X はタップ位置・Y は固定で落とす
 1. 落とす高さ `dropY` を固定値（`100`）にする
 2. タップの X が箱からはみ出さないよう、左右の内側に収める
 
-```js
-      this.input.on('pointerdown', (pointer) => {
-        const radius = 25;
-        const dropY = 100;
-
-        // 箱の内側からはみ出さないよう X を制限する
-        const x = Phaser.Math.Clamp(pointer.x, box.left + radius, box.right - radius);
-
-        const ball = this.add.circle(x, dropY, radius, 0x333333);
-
-        this.matter.add.gameObject(ball, {
-          shape: { type: 'circle', radius: radius },
-        });
-      });
-```
+::diff{file="example/main.js"}
 
 `Phaser.Math.Clamp(値, 最小, 最大)` は、値が範囲からはみ出したら端に丸めてくれる関数です。
 `box.left + radius` 〜 `box.right - radius` に収めることで、ボールの端が壁にめり込まない位置から
@@ -50,4 +42,10 @@ title: X はタップ位置・Y は固定で落とす
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

@@ -15,66 +15,31 @@ title: 10個落とすとゲームオーバー
 
 > **今回さわる `game/`:** `main.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 落とした数を数える
 
 `GameScene` に「落とした数」を持たせます。`create()` の先頭で上限と初期値を用意します。
 
-```js
-    const maxDrops = 10;
-    this.dropCount = 0;
-```
+::diff{file="example/main.js"}
 
 `this.dropCount` のように `this.` を付けると、`create` の外（別のイベントや `update`）からも
 読み書きできます。落とすたびに増やしたいので、シーンに持たせています。
 
 落とす処理の最後にカウントを増やし、上限に達したら GameOver 画面へ移します。
 
-```js
-      this.dropCount += 1;
-      if (this.dropCount >= maxDrops) {
-        this.scene.start('GameOver');
-      }
-```
-
 ## ゲームオーバー画面を足す
 
 3 つ目のシーン `GameOverScene` を作ります。メッセージを出し、クリックでスタート画面に戻します。
-
-```js
-class GameOverScene extends Phaser.Scene {
-  constructor() {
-    super('GameOver');
-  }
-
-  create() {
-    this.add
-      .text(200, 240, 'ゲームオーバー', {
-        fontSize: '32px',
-        color: '#c0392b',
-        fontStyle: 'bold',
-      })
-      .setOrigin(0.5);
-
-    this.add
-      .text(200, 320, 'クリックでスタートに戻る', {
-        fontSize: '18px',
-        color: '#555555',
-      })
-      .setOrigin(0.5);
-
-    this.input.once('pointerdown', () => this.scene.start('Start'));
-  }
-}
-```
 
 `this.input.once(...)` は `on` と似ていますが、**1 回だけ**反応します。戻る操作は 1 回で十分なので
 `once` を使います。
 
 最後に、このシーンも `Phaser.Game` の一覧に足します。
-
-```js
-  scene: [StartScene, GameScene, GameOverScene],
-```
 
 ## 動かす
 
@@ -83,4 +48,10 @@ class GameOverScene extends Phaser.Scene {
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

@@ -12,6 +12,12 @@ title: タップした場所にボールを追加する
 
 > **今回さわる `game/`:** `main.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## ボール生成を「タップされたとき」に動かす
 
 前の節では `create` の中で 1 回だけボールを作っていました。その部分を、**入力イベントの中へ移します**。
@@ -19,16 +25,7 @@ title: タップした場所にボールを追加する
 `this.input.on('pointerdown', (pointer) => { ... })` は「クリック／タップされたら中の処理を実行する」
 という登録です。`pointer.x` / `pointer.y` に押された座標が入っています。
 
-```js
-      this.input.on('pointerdown', (pointer) => {
-        const radius = 25;
-        const ball = this.add.circle(pointer.x, pointer.y, radius, 0x333333);
-
-        this.matter.add.gameObject(ball, {
-          shape: { type: 'circle', radius: radius },
-        });
-      });
-```
+::diff{file="example/main.js"}
 
 やっていることは前の節の「ボールを 1 個作る」処理と同じで、座標だけ `pointer.x, pointer.y` に
 変えて、タップのたびに呼ばれるようにしただけです。
@@ -44,4 +41,10 @@ title: タップした場所にボールを追加する
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

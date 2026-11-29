@@ -15,25 +15,21 @@ title: 箱の上に線を引く
 
 > **今回さわる `game/`:** `main.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 線の高さを決めて描く
 
 `GameScene` の `create()` で線の高さ `lineY` を決めます。箱の上端 `top`（150）より少し下の
 `190` あたりにします。
 
-```js
-    const lineY = 190;
-```
+::diff{file="example/main.js"}
 
 箱を描いている `graphics`（`g`）に、そのまま線を追加します。線は「色と太さを決めて（`lineStyle`）、
 始点へ移動して（`moveTo`）、終点へ引く（`lineTo`）、確定する（`strokePath`）」の順です。
-
-```js
-    g.lineStyle(2, 0xc0392b, 0.8);
-    g.beginPath();
-    g.moveTo(box.left, lineY);
-    g.lineTo(box.right, lineY);
-    g.strokePath();
-```
 
 - `lineStyle(太さ, 色, 不透明度)` … 線のスタイル。`0.8` で少し透けさせています。
 - `moveTo` / `lineTo` … 箱の左端から右端まで、`lineY` の高さで水平に引きます。
@@ -45,4 +41,10 @@ title: 箱の上に線を引く
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

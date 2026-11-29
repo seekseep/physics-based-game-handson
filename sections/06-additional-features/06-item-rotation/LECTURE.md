@@ -17,26 +17,20 @@ title: フルーツをゆっくり回転させる
 
 > **今回さわる `game/`:** `scenes/game-scene.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 回し続ける
 
 `scenes/game-scene.js` の先頭、`FRUITS` の下に、回る速さを定数として置きます。
 
-```js
-// フルーツを回す速さ。正の値で時計回り。0.004 で約26秒に1回転
-const SPIN = 0.004;
-```
+::diff{file="example/scenes/game-scene.js"}
 
 次に `update` の中、合体の後処理が終わったところ（`if (this.isOver) return;` の直前）に、
 すべてのフルーツを回すループを足します。
-
-```js
-    // 毎フレーム回転の速さを入れ直して、ゆっくり時計回りに回し続ける。
-    // ぶつかって回転が止められても次のフレームで戻るので、山全体がじわじわ動く
-    for (const ball of this.balls) {
-      if (!ball.body) continue;
-      ball.setAngularVelocity(SPIN);
-    }
-```
 
 ポイントは 3 つあります。
 
@@ -69,4 +63,10 @@ const SPIN = 0.004;
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="scenes/game-scene.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

@@ -15,14 +15,17 @@ title: 同じ大きさ同士だけ合体する
 
 > **今回さわる `game/`:** `scenes/game-scene.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 段階が違うときは合体させない
 
 `collisionstart` の中、両方がボールだと確認したあとに、次の 1 行を足します。
 
-```js
-        // 同じ段階どうしだけ合体する（違う大きさはぶつかるだけ）
-        if (ballA.grade !== ballB.grade) continue;
-```
+::diff{file="example/scenes/game-scene.js"}
 
 `grade` が違えば `continue` でその組を飛ばすので、消す予定にも合体予定にも入りません。
 結果として、違う大きさのボールは**ただ物理的にぶつかって積み重なる**だけになります。
@@ -39,4 +42,10 @@ title: 同じ大きさ同士だけ合体する
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="scenes/game-scene.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

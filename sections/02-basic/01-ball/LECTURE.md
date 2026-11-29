@@ -33,31 +33,7 @@ game/
 2. CDN から Phaser 本体を読み込む
 3. 自分の `main.js` を読み込む
 
-```html
-<!doctype html>
-<html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>01 ボールを表示する</title>
-    <style>
-      body {
-        margin: 0;
-        display: grid;
-        place-items: center;
-        min-height: 100vh;
-        background: #222;
-      }
-      canvas {
-        display: block;
-      }
-    </style>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.90.0/phaser.min.js"></script>
-    <script src="main.js" defer></script>
-  </head>
-  <body></body>
-</html>
-```
+::diff{file="example/index.html"}
 
 `defer` は「HTML を読み終えてから `main.js` を実行する」という指定です。これで Phaser 本体が
 先に読み込まれた状態で自分のコードが動きます。
@@ -66,19 +42,7 @@ game/
 
 `main.js` で Phaser を起動します。`new Phaser.Game({ ... })` にゲームの設定を渡すだけです。
 
-```js
-new Phaser.Game({
-  type: Phaser.AUTO,
-  width: 400,
-  height: 600,
-  backgroundColor: '#fdf6e3',
-  scene: {
-    create: function () {
-      this.add.circle(200, 300, 30, 0x333333);
-    },
-  },
-});
-```
+::diff{file="example/main.js"}
 
 ポイントを 1 行ずつ見ていきます。
 
@@ -109,4 +73,10 @@ new Phaser.Game({
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

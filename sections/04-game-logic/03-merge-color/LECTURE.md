@@ -17,42 +17,23 @@ title: 大きさで色を変える
 
 > **今回さわる `game/`:** `scenes/game-scene.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 色の表を用意する
 
 `scenes/game-scene.js` の先頭（クラスの外）に、段階ごとの色を並べた表を置きます。この表は
 `spawnBall` から参照します。
 
-```js
-const COLORS = [
-  0xd7263d,
-  0xff7096,
-  0x8e44ad,
-  0xe67e22,
-  0x2e86de,
-  0x27ae60,
-  0xf1c40f,
-];
-```
+::diff{file="example/scenes/game-scene.js"}
 
 ## spawnBall を「半径」から「段階」に変える
 
 `spawnBall` の引数を `radius` から `grade` に変え、半径と色をその場で計算します。ボールには
 `grade` を持たせます。
-
-```js
-  spawnBall(x, y, grade) {
-    const radius = 20 + grade * 10;
-    const color = COLORS[Phaser.Math.Clamp(grade, 0, COLORS.length - 1)];
-
-    const ball = this.add.circle(x, y, radius, color);
-    ball.grade = grade;
-    ball.radius = radius; // 線の判定などで使うので半径を持たせておく
-    this.matter.add.gameObject(ball, {
-      shape: { type: 'circle', radius: radius },
-    });
-    return ball;
-  }
-```
 
 `Clamp(grade, 0, COLORS.length - 1)` は、段階が表の数を超えても最後の色で止めるための保険です。
 
@@ -61,19 +42,7 @@ const COLORS = [
 落とすときは一番下の段階 `0` を渡します（`ballRadius` は使わなくなり、基準半径は `baseRadius`
 としてクランプ用にだけ残します）。
 
-```js
-    const ball = this.spawnBall(x, dropY, 0);
-```
-
 合体予定も、半径ではなく**段階を 1 つ上げた値**で積みます。
-
-```js
-        this.pendingMerge.push({
-          x: (ballA.x + ballB.x) / 2,
-          y: (ballA.y + ballB.y) / 2,
-          grade: ballA.grade + 1,
-        });
-```
 
 `update()` の合体処理も `this.spawnBall(m.x, m.y, m.grade)` に変えます。
 
@@ -84,4 +53,10 @@ const COLORS = [
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="scenes/game-scene.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

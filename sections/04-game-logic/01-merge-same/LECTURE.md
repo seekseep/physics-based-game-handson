@@ -15,13 +15,17 @@ title: ぶつかると1つになる
 
 > **今回さわる `game/`:** `scenes/game-scene.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 衝突を検知する準備
 
 `create()` の状態に、「消す予定のボール」を覚えておく入れ物を足します。
 
-```js
-    this.pendingRemoval = new Set();
-```
+::diff{file="example/scenes/game-scene.js"}
 
 `Set` は「重複しない集まり」です。1 回の衝突で同じボールを二重に登録しないために使います。
 
@@ -29,19 +33,6 @@ title: ぶつかると1つになる
 
 Matter は物体同士がぶつかった瞬間に `collisionstart` イベントを出します。`create()` の末尾で
 これを受け取ります。
-
-```js
-    this.matter.world.on('collisionstart', (event) => {
-      for (const pair of event.pairs) {
-        // gameObject を持つのがボール（壁は持たない）
-        const ballA = pair.bodyA.gameObject;
-        const ballB = pair.bodyB.gameObject;
-        if (!ballA || !ballB) continue;
-        if (this.pendingRemoval.has(ballA) || this.pendingRemoval.has(ballB)) continue;
-        this.pendingRemoval.add(ballB);
-      }
-    });
-```
 
 - `event.pairs` … ぶつかった物体の組み合わせの一覧。
 - `pair.bodyA.gameObject` … 物理ボディにくっついている見た目（＝ボール）。壁は `matter.add.rectangle`
@@ -55,20 +46,6 @@ Matter は物体同士がぶつかった瞬間に `collisionstart` イベント�
 
 `update()` の先頭で、貯まった「消す予定」を処理します。
 
-```js
-  update(time, delta) {
-    if (this.pendingRemoval.size > 0) {
-      for (const ball of this.pendingRemoval) {
-        Phaser.Utils.Array.Remove(this.balls, ball);
-        ball.destroy();
-      }
-      this.pendingRemoval.clear();
-    }
-
-    // ……この下は 10 と同じゲームオーバー判定……
-  }
-```
-
 `this.balls`（判定に使う一覧）からも取り除いてから `destroy()` します。
 
 ## 動かす
@@ -78,4 +55,10 @@ Matter は物体同士がぶつかった瞬間に `collisionstart` イベント�
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="scenes/game-scene.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

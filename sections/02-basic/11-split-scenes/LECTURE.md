@@ -13,6 +13,12 @@ title: シーンごとにファイルを分ける
 
 > **今回さわる `game/`:** `main.js` を書き換え / `scenes/start-scene.js`・`scenes/game-scene.js`・`scenes/gameover-scene.js` を追加 / `index.html` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## どう分けるか
 
 シーンのクラスを 3 つのファイルに切り出し、`main.js` にはゲームの起動だけを残します。
@@ -37,13 +43,7 @@ game/
 `index.html` の `<script>` に、分けたファイルを**順番に**足します。`main.js` は `StartScene` などの
 クラスを使うので、**シーンを先に、`main.js` を最後に**読み込みます。
 
-```html
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/phaser/3.90.0/phaser.min.js"></script>
-    <script src="scenes/start-scene.js" defer></script>
-    <script src="scenes/game-scene.js" defer></script>
-    <script src="scenes/gameover-scene.js" defer></script>
-    <script src="main.js" defer></script>
-```
+::diff{file="example/index.html"}
 
 `defer` を付けたスクリプトは**書いた順に**実行されます。もし `main.js` を先に読み込むと、
 まだ `StartScene` が定義されておらずエラーになります。
@@ -58,21 +58,7 @@ game/
 
 `main.js` は起動だけになります。
 
-```js
-// 10 と挙動は同じ。コードをファイルごとに分けて整理する。
-
-new Phaser.Game({
-  type: Phaser.AUTO,
-  width: 400,
-  height: 600,
-  backgroundColor: '#fdf6e3',
-  physics: {
-    default: 'matter',
-    matter: { gravity: { y: 1 } },
-  },
-  scene: [StartScene, GameScene, GameOverScene],
-});
-```
+::diff{file="example/main.js"}
 
 ## 動かす
 
@@ -84,4 +70,10 @@ new Phaser.Game({
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

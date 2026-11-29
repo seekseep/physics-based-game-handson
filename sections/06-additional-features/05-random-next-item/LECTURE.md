@@ -14,22 +14,19 @@ title: 落とすフルーツをランダムにする
 
 > **今回さわる `game/`:** `scenes/game-scene.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 落とす段階をランダムにする
 
 `scenes/game-scene.js` の落とす処理（`pointerdown`）を書き換えます。段階をランダムに決め、
 その段階に合わせて半径も計算します（大きい段階ほど半径が大きいので、はみ出さない X の範囲も
 変わります）。
 
-```js
-      // 落とすフルーツは下から3段階（grade 0〜2）の中からランダムに選ぶ
-      const grade = Phaser.Math.Between(0, 2);
-
-      // 箱の内側からはみ出さないよう X を制限する。半径は段階で変わる
-      const radius = 20 + grade * 10;
-      const x = Phaser.Math.Clamp(pointer.x, box.left + radius, box.right - radius);
-
-      const ball = this.spawnBall(x, dropY, grade);
-```
+::diff{file="example/scenes/game-scene.js"}
 
 - `Phaser.Math.Between(0, 2)` … 0・1・2 のどれかをランダムに返します。
 - 半径 `20 + grade * 10` は `spawnBall` の中の計算と同じ式で、クランプ用に手元でも求めています。
@@ -49,4 +46,10 @@ title: 落とすフルーツをランダムにする
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="scenes/game-scene.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

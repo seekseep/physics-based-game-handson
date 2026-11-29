@@ -17,25 +17,22 @@ BGM は本教材用に自作したループ曲（CC0）`bgm.wav` です。下の
 
 > **今回さわる `game/`:** `scenes/game-scene.js` を書き換え / `assets/`（BGM）を追加
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## BGM を読み込む
 
 `preload()` に 1 行足します。
 
-```js
-    this.load.audio('bgm', 'assets/bgm.wav');
-```
+::diff{file="example/scenes/game-scene.js"}
 
 ## ループ再生し、画面を抜けたら止める
 
 `create()` で BGM を用意して再生します。`this.sound.add(...)` は「鳴らす準備をして手元に持っておく」
 命令で、あとで止めたいので `this.bgm` に覚えておきます。
-
-```js
-    // シーンを抜けるとき止める
-    this.bgm = this.sound.add('bgm', { loop: true, volume: 0.4 });
-    this.bgm.play();
-    this.events.once('shutdown', () => this.bgm.stop());
-```
 
 - `{ loop: true }` … 終わったら最初から繰り返します。
 - `{ volume: 0.4 }` … 効果音より控えめの音量に。
@@ -51,4 +48,10 @@ BGM は本教材用に自作したループ曲（CC0）`bgm.wav` です。下の
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="scenes/game-scene.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

@@ -12,32 +12,22 @@ title: 合体でスコアが増える
 
 > **今回さわる `game/`:** `scenes/game-scene.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 落とすたびの加点をやめる
 
 落とす処理から、スコアを増やす 2 行を**削除**します。
 
-```js
-      // 削除する:
-      // this.score += 1;
-      // this.scoreText.setText('スコア: ' + this.score);
-```
+::diff{file="example/scenes/game-scene.js"}
 
 ## 合体したときに加点する
 
 合体処理（`collisionstart` の中、合体予定を積むところ）で、新しい段階 `newGrade` を求め、
 `newGrade * 10` を加点します。
-
-```js
-        const newGrade = ballA.grade + 1;
-        this.pendingMerge.push({
-          x: (ballA.x + ballB.x) / 2,
-          y: (ballA.y + ballB.y) / 2,
-          grade: newGrade,
-        });
-
-        this.score += newGrade * 10;
-        this.scoreText.setText('スコア: ' + this.score);
-```
 
 段階が上がるほど 1 回の合体で入る点が大きくなるので、「大きく育てるほど得」という設計に
 なります。加点はスコア更新のためだけの短い処理なので、関数に切り出さず合体処理の中に
@@ -54,4 +44,10 @@ title: 合体でスコアが増える
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="scenes/game-scene.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

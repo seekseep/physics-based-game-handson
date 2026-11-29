@@ -12,6 +12,12 @@ title: 箱とボールがぶつかる
 
 > **今回さわる `game/`:** `main.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 壁と床を「動かない物理ボディ」にする
 
 箱を描いた `graphics` の**すぐ後ろ**に、壁と床の物理ボディを 3 つ足します。
@@ -20,14 +26,7 @@ title: 箱とボールがぶつかる
 大事なのは `{ isStatic: true }` です。これは「**重力の影響を受けず、その場に固定される**」という指定で、
 壁や床のように動かないものに使います。
 
-```js
-      const wallH = box.bottom - box.top;
-      const wallCY = (box.top + box.bottom) / 2;
-      this.matter.add.rectangle(box.left - box.wall / 2, wallCY, box.wall, wallH, { isStatic: true });
-      this.matter.add.rectangle(box.right + box.wall / 2, wallCY, box.wall, wallH, { isStatic: true });
-      const floorW = box.right - box.left + box.wall * 2;
-      this.matter.add.rectangle((box.left + box.right) / 2, box.bottom + box.wall / 2, floorW, box.wall, { isStatic: true });
-```
+::diff{file="example/main.js"}
 
 `rectangle` は**中心**の座標を指定する点に注意してください（`fillRect` は左上起点でした）。
 そのため、絵と当たり判定がちょうど重なるように `box.wall / 2` などで中心をずらしています。
@@ -39,16 +38,6 @@ title: 箱とボールがぶつかる
 
 床に当たったときにボールがどれくらい跳ね返るかは、ボールを物理ボディにするときの
 `restitution`（**反発係数**）で決めます。ボールの `gameObject` にオプションを 1 つ足します。
-
-```js
-      this.matter.add.gameObject(ball, {
-        shape: {
-          type: 'circle',
-          radius: radius
-        },
-        restitution: 0.2, // 跳ね返りの強さ（0=跳ねない 〜 1=よく跳ねる）
-      });
-```
 
 `restitution` は 0〜1 の値で、大きいほどよく跳ねます。目安は次の通りです。
 
@@ -71,4 +60,10 @@ title: 箱とボールがぶつかる
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::

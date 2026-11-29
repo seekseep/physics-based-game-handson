@@ -15,40 +15,26 @@ title: ボールに重力を与える
 
 > **今回さわる `game/`:** `main.js` を書き換え
 
+前の節を終えていない人は、ここから始められます。
+
+:::download
+[この節を始めるときのファイル](./start.zip)
+:::
+
 ## 物理エンジンを有効にする
 
 `new Phaser.Game({ ... })` の設定に `physics` を足します。Phaser には複数の物理エンジンが
 ありますが、今回は回転や積み重なりを自然に扱える **Matter.js** を使います。
 
-```js
-  physics: {
-    default: 'matter',
-    matter: { gravity: { y: 1 } },
-  },
-```
+::diff{file="example/main.js"}
 
 - `default: 'matter'` … このゲームで使う物理エンジンを Matter に指定します。
 - `gravity: { y: 1 }` … 下向き（Y のプラス方向）に重力をかけます。値を大きくすると速く落ちます。
 
 ## ボールを物理ボディにする
 
-`create` の中を書き換えます。円を作るところは同じですが、落ちる様子が見えるように**少し上（y=100）**から
+差分の後半では `create` の中を書き換えています。円を作るところは同じですが、落ちる様子が見えるように**少し上（y=100）**から
 始め、作った円を **Matter の物理ボディに変換**します。
-
-```js
-    create: function () {
-      const radius = 30;
-
-      const ball = this.add.circle(200, 100, radius, 0x333333);
-
-      this.matter.add.gameObject(ball, {
-        shape: {
-          type: 'circle',
-          radius: radius,
-        },
-      });
-    },
-```
 
 ポイントは `this.matter.add.gameObject(ball, { ... })` です。これは「**見た目の円 `ball` に、物理の体を
 くっつける**」命令です。`shape` で当たり判定の形（半径 `radius` の円）を指定しています。
@@ -68,4 +54,10 @@ title: ボールに重力を与える
 
 ::preview[このステップの完成イメージ（実際に触って動かせます）]
 
-::checkpoint{open="main.js"}
+## この節を終えたときのディレクトリ
+
+::tree
+
+:::download
+[この節を終えたときのファイル](./project.zip)
+:::
