@@ -1,0 +1,5 @@
+# site/ だけで閉じた pnpm のワークスペース（リポジトリルートには package.json を置かない）。
+# esbuild・sharp は postinstall でネイティブのバイナリを配置するため、ビルドスクリプトの実行を許可する。
+allowBuilds:
+  esbuild: true
+  sharp: true

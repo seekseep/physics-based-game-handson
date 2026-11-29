@@ -94,10 +94,10 @@ export function transformLinks(content, { sourceDir, sourceSiteUrl, repo, base, 
   // 本体ではなく HTML ページを返すため <img> がリンク切れになる。画像だけは
   // 画像バイト列をそのまま返す raw.githubusercontent.com に向ける。
   const RAW = repo.replace('github.com', 'raw.githubusercontent.com');
-  // resolved は ROOT(apps/site) 相対。GitHub URL は実ファイルのリポジトリ相対パスを
-  // 指す必要があるため REPO_SUBDIR(apps/site) を前置する。
+  // resolved は ROOT 相対。GitHub URL は実ファイルのリポジトリ相対パスを
+  // 指す必要があるため REPO_SUBDIR を前置する（ROOT ＝ リポジトリルートなので空）。
   const githubAsset = (isImage, resolved, hash, titlePart) => {
-    const repoRel = `${REPO_SUBDIR}/${resolved}`;
+    const repoRel = REPO_SUBDIR ? `${REPO_SUBDIR}/${resolved}` : resolved;
     return isImage
       ? `${RAW}/main/${repoRel}${hash}${titlePart}`
       : `${repo}/blob/main/${repoRel}${hash}${titlePart}`;
