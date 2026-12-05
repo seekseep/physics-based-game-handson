@@ -2,6 +2,8 @@
   "title": "スイカゲーム風ハンズオン",
   "description": "Phaser 3 + Matter.js で物理パズルを段階的に作る",
   "category": "game",
+  "level": 2,
+  "audience": "JavaScript でゲームを作ってみたい人",
   "tags": [],
   "publishedAt": "2026-07-28",
   "visibility": "public",
