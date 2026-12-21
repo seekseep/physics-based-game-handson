@@ -4,13 +4,14 @@
 
 スイカゲーム風ハンズオンの教材。Phaser 3 + Matter.js で「スイカゲーム風」の物理パズルを段階的に作る。
 handson-builder スキルの骨格（`sections/` ＋ Starlight の `site/`）を使っている。
+サイトの部品と、`sections/` をページにする処理は、パッケージ [handson-kit](https://github.com/seekseep/handson-kit) にある。
 
 - 作るもの: 上から落としたフルーツが箱にたまり、同じものどうしがぶつかると大きく合体する落ち物パズル。
   ボールの表示から始め、合体・スコア・ゲームオーバー・シーン分け、最後に画像・効果音・BGM・設定を足す
 - スタック: 静的ブラウザ（ビルド・パッケージ管理なし）。Phaser 3（物理は Matter.js）を CDN（cdnjs）から読み込む
 - 節の形は example 方式。動くコードは各節の `example/`（`index.html`・`main.js`。02-11 でシーンを分けてからは `scenes/` も）に置く。
   `::diff` は `::diff{file="example/main.js"}` のように `example/` から書く
-- 配布 ZIP を展開したときのフォルダ名は、どの節でも `game/`（`site/scripts/build-downloads.mjs`）。
+- 配布 ZIP を展開したときのフォルダ名は、どの節でも `game/`（`site/astro.config.mjs` の `zipRoot`）。
   前の節の `game/` に上書きして展開すれば、そのまま続きから進められる
 - 画像・音を足す節は `example/assets/` を持ち、素材だけの ZIP（ルートは `assets/`）も出す。本文では `::assets` で配り、
   「解凍してできる `assets/` を `game/` の中に置く」と書く
@@ -50,7 +51,7 @@ handson-builder スキルの骨格（`sections/` ＋ Starlight の `site/`）を
 書き方の一覧は handson-builder の `references/conventions.md`。よく使うもの:
 
 - コードの変更は `::diff{file="example/main.js"}` で示す。前の節の同じファイルとの差分を実ファイルから生成する
-  （`site/scripts/libs/project-diff.mjs`）。新規ファイルは全行 `+`。本文にコードを手で二重に書かない
+  （handson-kit がする）。新規ファイルは全行 `+`。本文にコードを手で二重に書かない
   - `::diff` は先頭に「`main.js` を変更する」の見出しを自動で付ける（前の節に無ければ「作成する」、
     消したなら「削除する」）。本文に見出しと重なる文は書かない
   - 本文のコマンドが作ったファイルに手で書き足すときは、コマンドの直後のファイルを節の `generated/<file>` に置き、
@@ -67,7 +68,7 @@ handson-builder スキルの骨格（`sections/` ＋ Starlight の `site/`）を
 ```sh
 cd site
 pnpm install
-pnpm run dev      # http://localhost:4321（predev で previews / sync / downloads が走る）
+pnpm run dev      # http://localhost:4321（sections/ の変更もすぐ出る）
 pnpm run build    # 本番ビルド
 ```
 
@@ -76,7 +77,7 @@ pnpm run build    # 本番ビルド
 
 ## サイトへの公開ルール
 
-- frontmatter に `docs: true` を持つマークダウンだけが `site/scripts/sync-lectures.mjs` に拾われる
+- frontmatter に `docs: true` を持つマークダウンだけがサイトに載る
 - 文章は必ず `sections/` 側に書く。`site/src/content/docs/` は自動生成なので直接編集しない
-- 相対リンクは sync スクリプトが自動変換する（他の節 → サイト内 URL、ソースコード → GitHub blob、
+- 相対リンクは handson-kit が自動変換する（他の節 → サイト内 URL、ソースコード → GitHub blob、
   画像 → GitHub raw、`./project.zip` → その節の ZIP、`./start.zip` → 前の節の ZIP）

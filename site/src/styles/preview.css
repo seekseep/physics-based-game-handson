@@ -1,0 +1,5 @@
+/* この教材のゲーム画面（400×600）に合わせる */
+.lecture-preview__frame {
+  width: 400px;
+  height: 600px;
+}
